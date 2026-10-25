@@ -1,0 +1,12 @@
+{
+  "id": "/",
+  "name": "Bantay Crypto Workspace",
+  "short_name": "Bantay",
+  "description": "Crypto analysis and paper trade planning in Philippine time.",
+  "start_url": "/#analysis",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0c1013",
+  "theme_color": "#0c1013",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
