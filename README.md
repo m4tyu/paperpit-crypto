@@ -21,7 +21,7 @@ MOBA-inspired, beginner-friendly crypto paper-training app. Static HTML/CSS/Java
 
 ## Not yet connected
 
-Cloud account authentication and storage are **not provisioned**. No cloud sync claim is made. Vercel workspace permission is required before storage/auth provisioning and deployment verification. User news search inside the app is not connected; research is manual in ChatGPT.
+Cloud account authentication and storage are **not provisioned**. The owner approved Neon Free with built-in sign-in in Singapore; Vercel requires the owner to accept the Neon marketplace Terms before provisioning can continue. No cloud sync claim is made. The training build is deployed at https://bantay-crypto.vercel.app. User news search inside the app is not connected; research is manual in ChatGPT.
 
 All training data is currently local to each browser/origin. Browser clearing or manual editing can bypass local HP; this is a personal trainer, not server-enforced anti-cheat. Export before switching devices. Local storage failure locks new missions instead of resetting progress.
 
@@ -36,3 +36,5 @@ Run `node run-tests.cjs` for deterministic trade-state, EXP, health, backup, tim
 Vercel: repository root, Framework Preset **Other**, output **dist**. `vercel.json` runs the tests before deployment. No API keys or dependencies required for the current static version.
 
 Android Chrome / iPhone Safari: open the HTTPS URL, then Add to Home Screen. Internet is needed for current market data. No offline market execution or background monitoring is claimed.
+
+
