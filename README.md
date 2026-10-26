@@ -1,23 +1,38 @@
-# Bantay
+# Bantay Academy
 
-Personal, free-first crypto research workspace. Buildless static HTML/CSS/JS in `dist/`.
+MOBA-inspired, beginner-friendly crypto paper-training app. Static HTML/CSS/JavaScript; no real funds or exchange keys.
 
-Implemented: Kraken spot reference candles (BTC/ETH/SOL), source freshness checks, simple closed-candle price structure context, Asia/Manila session clock, manual trade calculator, browser-local paper journal, JSON export, Taglish tutorials and copy-to-ChatGPT research prompt.
+## Implemented
 
-Coin analysis: independent hourly BTC/ETH/SOL feeds, closed-candle EMA20/50 trend, 14-bar simple ATR, 20-bar range, conditional breakout/retest suggestions, SL, TP1/TP2, cost-inclusive sizing, snapshot expiry, and transfer to planner. These rules are unvalidated and require manual trigger confirmation. Saved plans retain the original levels and thesis; refreshing replaces unsaved suggestions.
+- Command center: paper balance, EXP, rank, cosmetics, HP recovery countdown, discipline and separate performance metrics.
+- Anytime trading. Timing patterns are withheld until 60 verified completed trades across 20 PH dates, with 15 samples in at least two separate 4-hour PH bins. A historical best bin is descriptive, not a prediction.
+- BTC/ETH/SOL reference charts and transparent rule-based hourly scenarios using Kraken spot data. Not backtested.
+- One open mission at a time, including pending entries and unresolved outcomes. Immutable entry/SL/TP, pre-trade checks, risk sizing and expected HP damage.
+- Closed-minute candle tracking: custom limit touch or hourly breakout followed by later holding retest; full-position TP2 exit, SL, entry/exit ordering checks, expiry and pre-entry cancellation.
+- Conservative uncertainty for gaps, missing history, or same-minute entry/exit / TP+SL ambiguity. Uncertain results earn no win bonus and are excluded from performance/timing comparisons. Entered uncertain positions can be settled at the original SL as a clearly labeled conservative estimate.
+- 100 HP; damage = net loss / balance at entry * 500. Each damage expires 72 hours after its recorded close. Wins do not heal; new missions require sufficient HP for the planned risk. Gap losses may exceed that estimate.
+- EXP: +15 for a closed valid plan, +50 for profitable TP, +15 once for review; +10 once per knowledge-check lesson. Replays, cancellations and unfilled expiry award no trading EXP.
+- Guided first-mission walkthrough; five lessons, glossary, skill checks and cosmetic crests.
+- Real historical replay exercises with future candles hidden until a direction is chosen, separate from live-training balance/EXP/HP.
+- Journal event replays and review. Original v0.2 journal retained separately, excluded from new scores.
+- Local persistent progress; backup export and conflict-rejecting merge import. Duplicate rewards prevented in the ledger. Web Locks coordinate supported browser tabs.
+- Taglish guidance, progressive disclosure, responsive phone layout and home-screen manifest.
+- Manual Plus-assisted, source-linked current research prompt; no invented live headlines.
 
-Not implemented yet: in-app current web search/news ingestion, autonomous AI, backtesting, exchange execution, funding estimates, liquidation modeling, cloud journal sync or background alerts. No trading keys are requested or stored. Plus is used manually in ChatGPT, not as an embedded API.
+## Not yet connected
 
-Calculator: exposure = risk budget / (stop distance / entry + round-trip cost fraction); margin = exposure / leverage. This estimates a stop fill at the specified price. Costs are user estimates. $2 risk is provisional, not a user-approved limit. $10 Jupiter minimum is collateral, not loss. Venue lot sizes are not enforced.
+Cloud account authentication and storage are **not provisioned**. No cloud sync claim is made. Vercel workspace permission is required before storage/auth provisioning and deployment verification. User news search inside the app is not connected; research is manual in ChatGPT.
 
-Local journal data is confined to the current browser/origin. Export before switching devices or clearing browser data. No sample prices or headlines are substituted when feeds fail.
+All training data is currently local to each browser/origin. Browser clearing or manual editing can bypass local HP; this is a personal trainer, not server-enforced anti-cheat. Export before switching devices. Local storage failure locks new missions instead of resetting progress.
 
-Run `python -m http.server 4173 --directory dist` to preview.
+Checks run while the app is open, every 30 seconds. The public OHLC endpoint supplies at most 720 recent bars. On return, available closed-minute history is reconciled; older missing history becomes uncertain. This is not an always-on background execution service.
 
-## Deploy on Vercel
+Costs are editable round-trip percentage estimates. Funding, liquidation, exchange lot sizes, and partial fills are not modeled. The simulator uses spot references, not venue futures execution quotes. ATR SL/TP values are practice scenarios, not profitability claims.
 
-Import this GitHub repository into Vercel. Use the repository root, Framework Preset **Other**, output directory **dist**. `vercel.json` runs `node analysis.test.cjs` before deployment. No environment variables or API keys are needed. This is a static, responsive web app; there is no server or account login in the Vercel version.
+## Development & deployment
 
-Open the production HTTPS URL on your phone. Android Chrome: menu → Add to Home screen. iPhone Safari: Share → Add to Home Screen. The app needs internet for live data; it does not monitor or execute trades while closed. Home-screen installation options vary by browser.
+Run `node run-tests.cjs` for deterministic trade-state, EXP, health, backup, timing and analysis checks. Run `python -m http.server 4174 --directory dist` for preview.
 
-The GitHub/Vercel source excludes Sites hosting identity, credentials, archives, and journal exports. Journal data stays in the browser and does not sync between phone, desktop, or the original Sites domain. Export records before switching origins; do not clear browser storage without a backup.
+Vercel: repository root, Framework Preset **Other**, output **dist**. `vercel.json` runs the tests before deployment. No API keys or dependencies required for the current static version.
+
+Android Chrome / iPhone Safari: open the HTTPS URL, then Add to Home Screen. Internet is needed for current market data. No offline market execution or background monitoring is claimed.

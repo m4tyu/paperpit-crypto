@@ -5,3 +5,7 @@ node_modules/
 .env.*
 *.tar.gz
 *-journal.json
+
+.vercel
+.env*
+archive-v02/

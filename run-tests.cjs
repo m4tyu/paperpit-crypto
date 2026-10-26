@@ -1,0 +1,5 @@
+const {execFileSync}=require('node:child_process');
+execFileSync(process.execPath,['analysis.test.cjs'],{stdio:'inherit'});
+execFileSync(process.execPath,['--test','training.test.cjs'],{stdio:'inherit'});
+for(const file of ['academy.js','arena.js','learning.js','training-engine.js','analysis-engine.js'])execFileSync(process.execPath,['--check','dist/'+file],{stdio:'inherit'});
+console.log('All analysis, training and browser-script checks passed.');

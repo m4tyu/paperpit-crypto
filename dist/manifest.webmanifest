@@ -1,12 +1,13 @@
 {
   "id": "/",
-  "name": "Bantay Crypto Workspace",
+  "name": "Bantay Trading Academy",
   "short_name": "Bantay",
   "description": "Crypto analysis and paper trade planning in Philippine time.",
-  "start_url": "/#analysis",
+  "start_url": "/#lobby",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0c1013",
-  "theme_color": "#0c1013",
+  "background_color": "#0e1420",
+  "theme_color": "#0e1420",
   "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
 }
+
