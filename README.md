@@ -21,9 +21,11 @@ MOBA-inspired, beginner-friendly crypto paper-training app. Static HTML/CSS/Java
 
 ## Not yet connected
 
-Cloud account authentication and storage are **not provisioned**. The owner approved Neon Free with built-in sign-in in Singapore; Vercel requires the owner to accept the Neon marketplace Terms before provisioning can continue. No cloud sync claim is made. The training build is deployed at https://bantay-crypto.vercel.app. User news search inside the app is not connected; research is manual in ChatGPT.
+Neon Free with managed sign-in is provisioned in Singapore. The owner-only progress API uses secure same-origin sessions, email verification, per-user rows and atomic cloud revisions. Saved plans, results and losses cannot be removed or overwritten by a stale snapshot. Sign in under Save & settings using the email of the connected GitHub account; create a new Bantay password, verify email, and sign in on both devices.
 
-All training data is currently local to each browser/origin. Browser clearing or manual editing can bypass local HP; this is a personal trainer, not server-enforced anti-cheat. Export before switching devices. Local storage failure locks new missions instead of resetting progress.
+Cloud integration, conflict rules, real database compare-and-swap and unauthenticated rejection are tested. A real-user sign-up/sign-in and cross-device browser round trip still need the owner to complete their private account flow. No account or password was created on the owner’s behalf. User news search inside the app is not connected; research is manual in ChatGPT.
+
+Guest progress is local to each browser/origin. When signed in, mutations first reconcile the cloud snapshot and save with a compare-and-swap revision; failed saves retain local data and stop new signed-in missions until resolved. Browser clearing or manual editing can bypass local HP; this is a personal trainer, not server-enforced anti-cheat. Export before switching devices. Local storage failure locks new missions instead of resetting progress.
 
 Checks run while the app is open, every 30 seconds. The public OHLC endpoint supplies at most 720 recent bars. On return, available closed-minute history is reconciled; older missing history becomes uncertain. This is not an always-on background execution service.
 
@@ -31,10 +33,9 @@ Costs are editable round-trip percentage estimates. Funding, liquidation, exchan
 
 ## Development & deployment
 
-Run `node run-tests.cjs` for deterministic trade-state, EXP, health, backup, timing and analysis checks. Run `python -m http.server 4174 --directory dist` for preview.
+Run `node run-tests.cjs` for deterministic trade-state, EXP, health, backup, timing and analysis checks. Run `npm run dev` for the local API preview after `vercel env pull .env.local --yes`.
 
-Vercel: repository root, Framework Preset **Other**, output **dist**. `vercel.json` runs the tests before deployment. No API keys or dependencies required for the current static version.
+Vercel: repository root, Framework Preset **Other**, output **dist**. `vercel.json` runs the tests before deployment. Dependencies are pinned in package-lock.json. Server-only DATABASE_URL, NEON_AUTH_BASE_URL, NEON_AUTH_COOKIE_SECRET and BANTAY_OWNER_EMAIL are configured in Vercel and kept out of the browser bundle. The sign-in client is bundled with esbuild. The auth SDK is pinned at 0.7.0-beta; review upgrades deliberately.
 
 Android Chrome / iPhone Safari: open the HTTPS URL, then Add to Home Screen. Internet is needed for current market data. No offline market execution or background monitoring is claimed.
-
 

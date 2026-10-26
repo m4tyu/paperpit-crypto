@@ -1,0 +1,3 @@
+const fs=require('node:fs');
+async function main(){const {neon}=require('@neondatabase/serverless'),sql=neon(process.env.DATABASE_URL);await sql`CREATE TABLE IF NOT EXISTS bantay_progress(user_id text PRIMARY KEY,revision integer NOT NULL CHECK(revision>0),state jsonb NOT NULL,updated_at timestamptz NOT NULL DEFAULT now())`;const rows=await sql`SELECT count(*)::int AS tables FROM information_schema.tables WHERE table_schema='public' AND table_name='bantay_progress'`;console.log('Cloud progress table verified:',rows[0].tables===1);}
+main().catch(()=>{console.error('Cloud schema initialization failed.');process.exitCode=1});
