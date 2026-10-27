@@ -39,3 +39,11 @@ Vercel: repository root, Framework Preset **Other**, output **dist**. `vercel.js
 
 Android Chrome / iPhone Safari: open the HTTPS URL, then Add to Home Screen. Internet is needed for current market data. No offline market execution or background monitoring is claimed.
 
+
+## Immediate paper entries and visual chart tutor
+
+Enter now uses a freshly fetched Kraken spot bid (Short) or ask (Long), displays recalculated sizing and HP risk, and requires a second confirmation. Quotes older than 10 seconds refresh for review; the engine rejects quotes older than 15 seconds. This is a synthetic reference fill, not a venue execution. The original SL/TP stay fixed. Closed-minute history is reconciled from the opening minute; exit touches in a partially observed entry minute become uncertain instead of receiving assumed TP credit. Tests cover immediate fill, quote expiry, both directions, HP, immutable metadata, and partial-minute ambiguity.
+
+The chart has EMA20/EMA50, support/resistance from the last 20 closed hours, draft risk zones, 30/60/120-hour viewing windows, and candle inspection. Three tutor steps explain the observed values with fixed rules. Last forming candle is faded and excluded from trend confirmation.
+
+AI review is free-first and manual: download the annotated PNG, copy the data-grounded prompt, and attach them in the user's own ChatGPT account. No model/API is called by Bantay and no paid AI service is enabled. The tutor is explicitly rule-based. The snapshot includes source, timeframe and timestamp; the prompt asks the model to avoid invented probabilities, candles and news.
