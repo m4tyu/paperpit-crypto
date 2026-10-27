@@ -47,3 +47,13 @@ Enter now uses a freshly fetched Kraken spot bid (Short) or ask (Long), displays
 The chart has EMA20/EMA50, support/resistance from the last 20 closed hours, draft risk zones, 30/60/120-hour viewing windows, and candle inspection. Three tutor steps explain the observed values with fixed rules. Last forming candle is faded and excluded from trend confirmation.
 
 AI review is free-first and manual: download the annotated PNG, copy the data-grounded prompt, and attach them in the user's own ChatGPT account. No model/API is called by Bantay and no paid AI service is enabled. The tutor is explicitly rule-based. The snapshot includes source, timeframe and timestamp; the prompt asks the model to avoid invented probabilities, candles and news.
+
+## Beginner academy, mobile navigation and discipline
+
+The user-supplied 17-page Beginner Crypto Trader Guide is paraphrased into six units and 18 recall/quiz lessons. The original PDF is not published. Curriculum corrects overstatements: risk percentages and practice periods are guidelines, stops do not guarantee maximum loss, and paper scores do not establish live readiness.
+
+Study attempts are append-only records in `studyEvents`, merged by stable attempt ID across devices and backups. Legacy snapshots without this field remain valid. A first correct answer earns +10 EXP once per card. Repeats do not farm EXP or accelerate recall strength. Successful due reviews schedule 1, 3, then 7 days; a miss schedules a short review after 10 minutes and leaves earned completion intact. PH study dates are independent of trading activity.
+
+An eight-step walkthrough navigates and highlights the actual app sections. It never submits a paper position. Header and mobile More menu can restart it. Phone layouts use a fixed Home/Learn/Trade/Journal/More dock, larger text and controls, safe-area spacing, and scrollable lesson dialogs.
+
+Discipline averages the latest 20 closed positions (including conservative outcomes): documented plan 20, planned risk at/below 2% of entry balance 25, positive cost allowance 10, recorded review 25, and no observed risk-percent increase following the most recent closed loss before entry 20. No applicable previous loss retains the last 20 points. No closed trades means no score. An enforced plan and saved review are not an independent quality assessment; the score does not infer emotions or forecast profit. Closed-equity drawdown, criterion explanations, recent records, ten do/don't pairs, and unscored readiness reflection are available in the Discipline tab.
