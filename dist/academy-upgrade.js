@@ -27,7 +27,7 @@ async function answerStudy(card,choice){
  $('studyFeedback').className=correct?'quiz-feedback correct-text':'quiz-feedback retry-text';
  $('studyFeedback').textContent=(correct?(before?'Correct — recall practice saved. ':'Correct — lesson learned, +10 EXP. '):'Not yet — '+card.options[card.answer]+'. ')+card.explanation;
  if(!correct&&studyQueue.filter(id=>id===card.id).length<2)studyQueue.push(card.id);
- $('studyNext').textContent=studyPosition+1<studyQueue.length?'Next question →':'Finish session ✓';$('studyNext').hidden=false;
+ $('studyNext').textContent=studyPosition+1<studyQueue.length?'Next question →':'Finish session ✓';$('studyNext').hidden=false;$('studyFeedback').scrollIntoView({behavior:'smooth',block:'center'});
  }catch(e){$('studyFeedback').textContent='Could not save this answer: '+e.message;$('studyRound').querySelectorAll('[data-choice]').forEach(b=>b.disabled=false)}finally{studySaving=false}
 }
 $('studyNext').onclick=()=>{if(studySaving)return;studyPosition++;showStudyRound()};
