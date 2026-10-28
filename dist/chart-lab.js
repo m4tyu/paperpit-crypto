@@ -62,7 +62,7 @@ function updateChartLab(){
  const m=market[selected],svg=$('chart');if(!m?.analysis||!m.rows?.length){chartGeometry=null;$('chartLesson').textContent=globalThis.BantayCopy.raw('t_0d5d56d179ff');return}
  const a=m.analysis,rows=m.rows.slice(-Number($('chartWindow').value)),plan=$('layerPlan').checked?draftLevels():null;
  const values=rows.flatMap(b=>[b.l,b.h]);if($('layerLevels').checked)values.push(a.support,a.resistance);if(plan)values.push(plan.entry,plan.stop,plan.target);
- const emas=[emaSeries(m.rows.slice(0,-1),20),emaSeries(m.rows.slice(0,-1),50)];
+ const emas=[emaSeries(m.rows.slice(0,-1),BantayRules.analysis.fastEma),emaSeries(m.rows.slice(0,-1),BantayRules.analysis.slowEma)];
  if($('layerEma').checked)for(const series of emas)values.push(...series.filter(v=>v.t>=rows[0].t).map(v=>v.v));
  const lo=Math.min(...values),hi=Math.max(...values),pad=(hi-lo||1)*.15,y=v=>220-(v-lo+pad)/(hi-lo+2*pad)*195,dx=720/rows.length;
  let html=globalThis.BantayCopy.raw('t_66784396e6a1');

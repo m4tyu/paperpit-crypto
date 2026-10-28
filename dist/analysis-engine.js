@@ -13,12 +13,12 @@ function analyze(rows,now=Date.now()){
  const trend=last.c>fast&&fast>slow?'Bullish':last.c<fast&&fast<slow?'Bearish':globalThis.BantayCopy.raw('t_a4f732c71a5d');
  const scenarios=(trend==='Bullish'?['Long']:trend==='Bearish'?['Short']:['Long','Short']).map(direction=>{
   const s=direction==='Long'?1:-1,entry=direction==='Long'?Math.max(resistance,live.c)+atr*R.analysis.entryAtrOffset:Math.min(support,live.c)-atr*R.analysis.entryAtrOffset;
-  const stop=direction==='Long'?Math.min(entry-atr*R.analysis.stopAtrMultiple,live.c-atr*.25):Math.max(entry+atr*R.analysis.stopAtrMultiple,live.c+atr*.25),distance=Math.abs(entry-stop),tp1=entry+s*distance,tp2=entry+s*distance*R.analysis.targetR;
+  const stop=direction==='Long'?Math.min(entry-atr*R.analysis.stopAtrMultiple,live.c-atr*R.analysis.stopMinimumAtrFraction):Math.max(entry+atr*R.analysis.stopAtrMultiple,live.c+atr*R.analysis.stopMinimumAtrFraction),distance=Math.abs(entry-stop),tp1=entry+s*distance,tp2=entry+s*distance*R.analysis.targetR;
   if(Math.min(entry,stop,tp1,tp2)<=0)return null;
   return {direction,entry,stop,tp1,tp2,zoneLow:entry-atr*R.analysis.entryAtrOffset,zoneHigh:entry+atr*R.analysis.entryAtrOffset};
  }).filter(Boolean);
  return {trend,fast,slow,atr,support,resistance,price:live.c,closedAt:(last.t+3600)*1000,expiresAt:(live.t+R.execution.suggestionHours*3600)*1000,scenarios};
 }
 function sizeScenario(s,{risk,capital,leverage,cost}){if(![risk,capital,leverage,cost].every(Number.isFinite)||risk<=0||capital<=0||risk>capital||leverage<1||leverage>R.leverage.legacyMaximum||cost<0||cost>R.execution.maxRoundTripCost)return null;const distance=Math.abs(s.entry-s.stop)/s.entry,notional=risk/(distance+cost),fees=notional*cost,margin=notional/leverage,reward1=notional*Math.abs(s.tp1-s.entry)/s.entry-fees,reward2=notional*Math.abs(s.tp2-s.entry)/s.entry-fees;return {notional,margin,fees,reward1,reward2,rr:reward2/risk,qty:notional/s.entry,feasible:margin<=capital&&reward2>0}}
-const api={analyze,sizeScenario};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.BantayAnalysis=api;
+const api={analyze,sizeScenario};if(typeof module!=='undefined'&&module.exports)module.exports=api;if(typeof window==='undefined'||typeof module==='undefined'||!module.exports)root.BantayAnalysis=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

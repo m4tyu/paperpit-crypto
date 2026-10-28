@@ -1,7 +1,8 @@
 (function(root){
 'use strict';
+const contentRules=typeof module!=='undefined'&&module.exports?require('./tradingRules.config.js'):root.BantayRules;
 const copy={
- safety:{update:'May bagong safety rules. I-refresh ang app bago gumawa ng bagong trade.',preparing:'Kinukuha ang bagong quote at risk review…',review:'Basahin ang risk bago magpatuloy',loss:(usd,php,pct)=>`Kapag na-fill sa planned SL: tantiyang loss ${usd}${php?' / '+php:''} (${pct}% ng balance).`,liquidation:(v)=>`Liquidation estimate: ${v}`,exposure:(leverage)=>`${leverage}× leverage: sa parehong margin, humigit-kumulang ${leverage}× ang epekto ng price move bago costs. Hindi nito pinapataas ang chance ng panalo. Sa fixed dollar risk, size at stop distance ang basehan ng planned loss.`,limits:(warn,block)=>`Babala kapag lampas ${warn}%; bawal sa ${block}% o higit pa.`,unlock:(level,cap)=>`Naka-lock ang mas mataas na leverage. Level ${level}: hanggang ${cap}×. Mag-lesson at mag-review para sa EXP.`,orders:(limit,breakout)=>`Basic limit: Level ${limit}. Breakout confirmation: Level ${breakout}.`,fx:(date)=>`PHP display: daily reference mula Frankfurter, ${date}. Hindi live FX quote.`,fxManual:'PHP display: sarili mong manual rate sa Settings.',details:'Detalye ng position',margin:'Margin na nakalaan',exposureLabel:'Notional · kabuuang exposure',reward:'Target net reward · estimate',stop:'Stop Loss · planned exit kapag mali',target:'Take Profit · planned target',entry:'Entry · simulated reference price',plan:'Plano',cooldown:(time)=>`Pahinga muna pagkatapos ng loss: ${time}. Puwede kang mag-lesson habang naghihintay.`,risk:(pct)=>`Planned risk: ${pct}% ng balance`,locked:'Tapusin muna ang 5 concepts. Puwede mong tingnan ang plano habang nag-aaral.',quote:'Spot-reference paper fill lang ito; walang aktuwal na futures order o liquidation engine.',expiry:'Expired o nagbago ang plano. Buksan at tanggapin ulit ang bagong preview.',acceptFirst:'Basahin at i-check muna ang pagtanggap ng risk.',confirmed:'Na-save ang paper plan. Walang real money order.',conceptLegacy:'May dati ka nang trade record. Puwede mong balikan ang 5 concepts anumang oras.',clock:'Asia/Manila · Trade anytime',available:'Puwedeng mag-trade anumang oras; timing suggestions kapag sapat na ang history.',replay:'Practice gamit ang past market moves — fake money lang.',reflection:'Ano ang isang natutuhan mo? Ihiwalay ang nasunod na plano sa naging resulta.',progress:(level,next)=>`Level ${level} → Level ${next} · learning progress, hindi trading skill`,hp:(hours)=>`HP = health points. Bawat bawas sa closed loss ay bumabalik pagkatapos ng ${hours} hours.`,points:'Puntos mula sa documented habits',remaining:(xp,step)=>`${xp} EXP sa susunod na level · ${step} EXP bawat level`,noFunding:'Funding: periodic payment sa perps. Walang live funding feed sa practice model na ito.'},
+ safety:{maxProgress:(level,xp)=>`Level ${level} · pinakamataas na practice tier ngayon · ${xp} total EXP. Puwedeng ituloy ang lessons at review.`,scenarioLock:(level)=>`Breakout scenarios: naka-lock hanggang Level ${level}. Puwedeng pag-aralan ang chart; gumamit muna ng unlocked entry mode sa planner.`,simulatedFill:'. Simulated quote fill lang; walang order sa exchange.',backup:'Backup at import · alamin pa',progressText:(done,total)=>`${done} / ${total} lessons ang natutuhan`,reviewSchedule:(days,retry)=>`Balikan matapos ang ${days.join(', ')} araw · retry sa maling sagot: ${retry} minuto`,marketWaiting:'Kinukuha pa o kailangang i-refresh ang chart data. Hintayin ang live reference bago maghanda ng entry.',marketReady:'May recent spot reference. Puwede ka nang maghanda ng plano; hindi ito trade recommendation.',xpText:(xp,step)=>`${xp%step} / ${step} EXP · ${xp} total`,hpValue:(hp,max)=>`${hp.toFixed(1)} / ${max} HP`,practiceIntro:'Pumili ng Long o Short, suriin ang SL at TP, saka basahin ang risk.',reviewClock:(seconds)=>seconds?`Fresh review: ${seconds}s pa. Kapag expired, i-refresh muna at tanggapin ang bagong values.`:'Expired na. Basahin muna nang walang pressure, saka i-refresh bago kumpirmahin.',cap:(level,cap)=>`Level ${level}: hanggang ${cap}× ayon sa kasalukuyan mong risk setting. `,related:'Palalimin sa kaugnay na beginner lesson',orderName:(type,level,unlocked)=>({market:'Market · bagong reference entry',limit:'Basic limit · hintay sa entry price',breakout:'Breakout + retest · hintay confirmation'}[type]+(unlocked?'':` · Naka-lock hanggang Level ${level}`)),maxTier:'Ito na ang pinakamataas na practice tier. Hindi kailangan ang mas mataas na leverage para matuto.',footer:'◈ BANTAY ACADEMY · Aralin ang proseso. Practice anumang oras. Matuto sa sariling records.',hpShort:(hours)=>`HP = health points · bawas sa loss, balik sa ${hours}h`,update:'May bagong safety rules. I-refresh ang app bago gumawa ng bagong trade.',preparing:'Kinukuha ang bagong quote at risk review…',review:'Basahin ang risk bago magpatuloy',loss:(usd,php,pct)=>`Kapag na-fill sa planned SL: tantiyang loss ${usd}${php?' / '+php:''} (${pct}% ng balance).`,liquidation:(v)=>`Liquidation estimate: ${v}`,exposure:(leverage)=>`${leverage}× leverage: sa parehong margin, humigit-kumulang ${leverage}× ang epekto ng price move bago costs. Hindi nito pinapataas ang chance ng panalo. Sa fixed dollar risk, size at stop distance ang basehan ng planned loss.`,limits:(warn,block)=>`Babala kapag lampas ${warn}%; bawal sa ${block}% o higit pa.`,unlock:(level,cap)=>`Naka-lock ang mas mataas na leverage. Level ${level}: hanggang ${cap}×. Mag-lesson at mag-review para sa EXP.`,orders:(limit,breakout)=>`Basic limit: Level ${limit}. Breakout confirmation: Level ${breakout}.`,fx:(date)=>`PHP display: daily reference mula Frankfurter, ${date}. Hindi live FX quote.`,fxManual:'PHP display: sarili mong manual rate sa Settings.',details:'Detalye ng position',margin:'Margin na nakalaan',exposureLabel:'Notional · kabuuang exposure',reward:'Target net reward · estimate',stop:'Stop Loss · planned exit kapag mali',target:'Take Profit · planned target',entry:'Entry · simulated reference price',plan:'Plano',cooldown:(time)=>`Pahinga muna pagkatapos ng loss: ${time}. Puwede kang mag-lesson habang naghihintay.`,risk:(pct)=>`Planned risk: ${pct}% ng balance`,locked:'Tapusin muna ang 5 concepts. Puwede mong tingnan ang plano habang nag-aaral.',quote:'Spot-reference paper fill lang ito; walang aktuwal na futures order o liquidation engine.',expiry:'Expired o nagbago ang plano. Buksan at tanggapin ulit ang bagong preview.',acceptFirst:'Basahin at i-check muna ang pagtanggap ng risk.',confirmed:'Na-save ang paper plan. Walang real money order.',conceptLegacy:'May dati ka nang trade record. Puwede mong balikan ang 5 concepts anumang oras.',clock:'Asia/Manila · Trade anytime',available:'Puwedeng mag-trade anumang oras; timing suggestions kapag sapat na ang history.',replay:'Practice gamit ang past market moves — fake money lang.',reflection:'Ano ang isang natutuhan mo? Ihiwalay ang nasunod na plano sa naging resulta.',progress:(level,next)=>`Level ${level} → Level ${next} · learning progress, hindi trading skill`,hp:(hours)=>`HP = health points. Bawat bawas sa closed loss ay bumabalik pagkatapos ng ${hours} hours.`,points:'Puntos mula sa documented habits',remaining:(xp,step)=>`${xp} EXP sa susunod na level · ${step} EXP bawat level`,noFunding:'Funding: periodic payment sa perps. Walang live funding feed sa practice model na ito.'},
  reminder:'Fake money lang. Walang garantiya ng panalo.',
  welcome:{label:'BAKIT BANTAY?',skip:'Laktawan muna',back:'Bumalik',next:'Susunod',finish:'Simulan ang unang lesson',reopen:'Bakit Bantay? Balikan ang intro',
  slides:[
@@ -12,16 +13,16 @@ const copy={
  ]},
  common:{close:'Isara',more:'Alamin pa',locked:'Naka-lock',continue:'Magpatuloy',back:'Bumalik',wait:'Maghintay',loading:'Kinukuha ang data…',guest:'Guest trader — hindi naka-sign in',localSave:'Sa browser na ito lang naka-save',signedIn:'Naka-sign in',cloud:'Naka-sync sa cloud',local:'Local save',unavailable:'Hindi ma-verify ang session',primaryTour:'App walkthrough — magsimula dito',
  pages:{lobby:'Command Center · Simula',arena:'Paper Arena · Practice trade',replay:'Replay Lab · Past market moves',beginner:'Beginner trader · Matuto',discipline:'Disciplined trader · Habits',learn:'Skill tree · Risk skills',journal:'Battle journal · Balikan ang plano',research:'Market research · Para sa susunod',settings:'Save & settings'}},
- glossary:{Leverage:'Exposure na mas malaki kaysa margin mo; lumalaki rin ang epekto ng price move at liquidation risk.',Margin:'Simulated collateral na nakalaan para suportahan ang position.',Liquidation:'Forced close kapag hindi na sapat ang margin ayon sa maintenance rules ng venue.',Long:'Position na puwedeng kumita kapag tumaas ang price; malulugi kapag bumaba.',Short:'Position na puwedeng kumita kapag bumaba ang price; malulugi kapag tumaas.',SL:'Stop-loss: nakaplanong exit kapag mali na ang setup; hindi garantiya ang fill price.',TP:'Take-profit: nakaplanong exit sa target; mababawasan pa ng costs ang net result.',HP:'Health points: nababawasan sa closed paper losses. Bawat bawas ay bumabalik pagkatapos ng 72 hours.',Funding:'Periodic payment sa pagitan ng Long at Short holders sa perpetual contracts; puwedeng dagdag cost o credit.'},
- errors:{update:'May bagong safety rules. I-refresh ang app bago gumawa ng bagong trade.',concepts:'Tapusin muna ang 5 risk concepts bago ang unang trade.',leverage:'Lampas sa leverage cap ng level o risk setting mo.',order:'Naka-lock pa ang order type na ito para sa level mo.',stop:'Kailangan ang valid na Stop Loss bago magpatuloy.',risk:'Naabot o lumampas ang planned risk sa hard limit. Bawasan ang dollar risk.',cooldown:'May maikling pahinga pagkatapos ng loss. Puwede ka munang mag-lesson o review.',preview:'Kailangan munang buksan at tanggapin ang updated risk preview.',liqStop:'Ilapit ang SL sa entry: dapat mauna ito sa liquidation estimate at may buffer.',balance:'Hindi sapat ang simulated margin o HP para sa planong ito.',expired:'Expired na ang quote o risk review. Kunin at basahin ulit ang bagong preview.'},
+ glossary:{Leverage:'Exposure na mas malaki kaysa margin mo; lumalaki rin ang epekto ng price move at liquidation risk.',Margin:'Simulated collateral na nakalaan para suportahan ang position.',BidAsk:'Bid ang available sell reference; ask ang buy reference. Hindi ito guaranteed futures fill.',EMA:'Moving average ng past prices na mas mabigat ang recent prices; puwedeng mahuli sa galaw.',ATR:'Sukat ng recent candle ranges o volatility; hindi prediction ng direction.',Liquidation:'Forced close kapag hindi na sapat ang margin ayon sa maintenance rules ng venue.',Long:'Position na puwedeng kumita kapag tumaas ang price; malulugi kapag bumaba.',Short:'Position na puwedeng kumita kapag bumaba ang price; malulugi kapag tumaas.',SL:'Stop-loss: nakaplanong exit kapag mali na ang setup; hindi garantiya ang fill price.',TP:'Take-profit: nakaplanong exit sa target; mababawasan pa ng costs ang net result.',HP:'Health points: nababawasan sa closed paper losses. Bawat bawas ay bumabalik pagkatapos ng 72 hours.',Funding:'Periodic payment sa pagitan ng Long at Short holders sa perpetual contracts; puwedeng dagdag cost o credit.'},
+ errors:{update:'May bagong safety rules. I-refresh ang app bago gumawa ng bagong trade.',concepts:'Tapusin muna ang 5 risk concepts bago ang unang trade.',leverage:'Lampas sa leverage cap ng level o risk setting mo.',order:'Naka-lock pa ang order type na ito para sa level mo.',stop:'Kailangan ang valid na Stop Loss bago magpatuloy.',risk:'Naabot o lumampas ang planned risk sa hard limit. Bawasan ang dollar risk.',cooldown:'May maikling pahinga pagkatapos ng loss. Puwede ka munang mag-lesson o review.',preview:'Kailangan munang buksan at tanggapin ang updated risk preview.',liqStop:'Ilapit ang SL sa entry: dapat mauna ito sa liquidation estimate at may buffer.',balance:'Kulang ang paper balance para sa margin, o kulang ang HP. Bawasan ang dollar risk at tingnan ang detalye ng position.',expired:'Expired na ang quote o risk review. Kunin at basahin ulit ang bagong preview.'},
  concepts:[
- {id:'direction',title:'1 · Long vs Short',text:'Long: inaasahan mong tataas ang price. Short: inaasahan mong bababa. Pareho kang puwedeng malugi kapag salungat ang galaw.',question:'Short ka, tapos tumaas ang price. Ano ang epekto bago costs?',options:['Lugi ang position','Siguradong panalo','Walang epekto'],answer:0},
- {id:'leverage',title:'2 · Leverage',text:'Exposure ÷ margin = leverage. Sa parehong margin, mas malaking leverage ang mas malakas na epekto ng price move. Hindi nito pinapataas ang chance na tama ang direction.',question:'Mas mataas na leverage ay…',options:['Mas mataas na win probability','Mas malaking exposure at mas mataas na liquidation risk','Libreng dagdag na pera'],answer:1},
- {id:'margin',title:'3 · Margin',text:'Margin ang collateral para sa position. Hindi ito pareho sa planned loss sa SL. Ang dollar risk ay nakadepende rin sa size, stop distance, at costs.',question:'Margin at planned loss sa SL ay…',options:['Laging magkapareho','Walang kinalaman sa size','Magkaibang konsepto'],answer:2},
- {id:'liquidation',title:'4 · Liquidation',text:'Puwedeng i-force close ang position kapag hindi na sapat ang margin. Mark price, maintenance tier, fees, funding at margin mode ang basehan sa exchange. Approximation lang ang Bantay estimate; unahin ang SL bago ang estimate.',question:'Ang liquidation estimate ng Bantay ay…',options:['Practice estimate, hindi exact exchange trigger','Garantisadong exit price','Kapareho ng Stop Loss'],answer:0},
- {id:'risk',title:'5 · Risk per trade',text:'Planned dollar loss ÷ balance = risk percentage. Kasama sa Bantay sizing ang chosen cost allowance. Puwedeng lumampas ang actual loss kapag may gap o slippage.',question:'Sa $200 balance, ang $2 planned risk ay…',options:['10%','1%','20%'],answer:1}
+ {id:'direction',lesson:'spot',title:'1 · Long vs Short',text:'Long: inaasahan mong tataas ang price. Short: inaasahan mong bababa. Pareho kang puwedeng malugi kapag salungat ang galaw.',question:'Short ka, tapos tumaas ang price. Ano ang epekto bago costs?',options:['Lugi ang position','Siguradong panalo','Walang epekto'],answer:0},
+ {id:'leverage',lesson:'budget',title:'2 · Leverage',text:'Exposure ÷ margin = leverage. Sa parehong margin, mas malaking leverage ang mas malakas na epekto ng price move. Hindi nito pinapataas ang chance na tama ang direction.',question:'Mas mataas na leverage ay…',options:['Mas mataas na win probability','Mas malaking exposure at mas mataas na liquidation risk','Libreng dagdag na pera'],answer:1},
+ {id:'margin',lesson:'budget',title:'3 · Margin',text:'Margin ang collateral para sa position. Hindi ito pareho sa planned loss sa SL. Ang dollar risk ay nakadepende rin sa size, stop distance, at costs.',question:'Margin at planned loss sa SL ay…',options:['Laging magkapareho','Walang kinalaman sa size','Magkaibang konsepto'],answer:2},
+ {id:'liquidation',lesson:'exits',title:'4 · Liquidation',text:'Puwedeng i-force close ang position kapag hindi na sapat ang margin. Mark price, maintenance tier, fees, funding at margin mode ang basehan sa exchange. Approximation lang ang Bantay estimate; unahin ang SL bago ang estimate.',question:'Ang liquidation estimate ng Bantay ay…',options:['Practice estimate, hindi exact exchange trigger','Garantisadong exit price','Kapareho ng Stop Loss'],answer:0},
+ {id:'risk',lesson:'size',title:'5 · Risk per trade',text:'Planned dollar loss ÷ balance = risk percentage. Kasama sa Bantay sizing ang chosen cost allowance. Puwedeng lumampas ang actual loss kapag may gap o slippage.',question:'Sa $200 balance, ang $2 planned risk ay…',options:['10%','1%','20%'],answer:1}
  ],
- risk:{heading:'BASAHIN MUNA ANG RISK',title:'Kapag na-hit ang SL',planned:'Tantiyang net loss sa planned SL',notGuaranteed:'Hindi guaranteed ang loss limit: puwedeng lumala ang fill kapag may gap o slippage.',liquidation:'Liquidation estimate · practice model',liquidationUnavailable:'Walang positive liquidation price sa model na ito',liquidationNote:'Isolated linear model lang. Iba ang mark price, tiers, fees, funding at cross-margin rules sa totoong exchange.',warning:'Babala: lampas sa practice risk guideline.',accept:'Nabasa ko ang risk, SL at liquidation estimate. Tanggap ko ang simulated loss.',confirm:'Kumpirmahin ang paper trade',refresh:'I-refresh at basahin ulit',cancel:'Balikan ang plano',estimate:'Estimate lang',fxMissing:'Walang valid PHP rate. USD ang accounting; hindi tayo gagawa ng pekeng conversion.',fxManual:'Manual PHP display rate — hindi live FX quote.'},
+ risk:{heading:'BASAHIN MUNA ANG RISK',title:'Kapag na-hit ang SL',planned:'Tantiyang net loss sa planned SL',notGuaranteed:'Hindi guaranteed ang loss limit: puwedeng lumala ang fill kapag may gap o slippage.',liquidation:'Liquidation estimate · practice model',liquidationUnavailable:'Sa 1× Long, walang positive price sa model. Puwede ka pa ring malugi.',liquidationNote:'Isolated linear model lang. Iba ang mark price, tiers, fees, funding at cross-margin rules sa totoong exchange.',warning:'Babala: lampas sa practice risk guideline.',accept:'Nabasa ko ang risk, SL at liquidation estimate. Tanggap ko ang simulated loss.',confirm:'Kumpirmahin ang paper trade',refresh:'I-refresh at basahin ulit',cancel:'Balikan ang plano',estimate:'Estimate lang',fxMissing:'Walang valid PHP rate. USD ang accounting; hindi tayo gagawa ng pekeng conversion.',fxManual:'Manual PHP display rate — hindi live FX quote.'},
  ui:{homeTitle:'Dito ka magsisimula.',homeText:'Isang lesson o isang practice decision muna. Hindi kailangang mag-trade araw-araw.',firstLesson:'Simulan ang 5 risk concepts',nextLesson:'Ituloy ang beginner lessons',goArena:'Pumunta sa Paper Arena',statusTitle:'Level at training health',practice:'Practice trade',long:'Long · inaasahang tataas',short:'Short · inaasahang bababa',riskMap:'Risk preview muna bago confirm',conceptTitle:'5 concepts bago ang unang trade',conceptAction:'Aralin ang 5 concepts',conceptDone:'Kumpleto na ang 5 concepts',lockedSkills:'Mga susunod na unlock',introSettings:'Balikan ang welcome intro',settingsRisk:'Personal risk settings',maxLeverage:'Pinakamataas na leverage na gusto mong gamitin',phpRate:'Optional manual PHP per USD display rate',saveSettings:'I-save ang risk settings',details:'Mas maraming detalye',advanced:'Advanced tools · alamin kapag handa na',researchLock:'Optional — para sa susunod',journalHint:'Habit score = consistency ng documented habits, hindi kung panalo ka.',reflection:'Ano ang isang natutuhan mo sa trade na ito?',levelHint:'Level = learning progress. Hindi ito patunay ng trading skill o pahintulot gumamit ng real money.',cooldown:'Pahinga pagkatapos ng loss',funding:'Funding info · maaaring cost o credit',fundingUnavailable:'Walang live funding-rate feed dito. Alamin ang aktuwal na rate at schedule sa venue.',walkthrough:'Risk muna, bago ang feature tour',next:'Susunod',done:'Tapos na',incorrect:'Hindi pa. Basahin ang paliwanag at subukan ulit.',correct:'Tama. Na-save ang concept na ito.',saveFailed:'Hindi na-save. Subukan ulit bago magpatuloy.'},
  walkthrough:[
  ['lobby','.home-primary','Unawain muna ang practice mode','Fake money lang ang balance. Walang real exchange order. Ang unang next step ay ang risk concepts, hindi ang paghabol sa panalo.'],
@@ -1256,13 +1257,223 @@ copy.phrases={
 'Understand the basics':'Unawain ang basics','Prepare your mission':'Ihanda ang paper plan','Reflect & level up':'Mag-reflect at matuto','MEASURE THE PROCESS':'SURIIN ANG PROCESS','Your training record':'IYONG TRAINING RECORD','Historical pattern':'Pattern sa history','Save on this browser':'Dito lang naka-save','More':'Iba pa','Home':'Simula','Learn':'Matuto','Trade':'Practice','Journal':'Journal',
 'Risk is your health budget':'Risk ang budget ng HP','An entry is a condition, not a wish':'May kondisyon ang entry, hindi lang hiling','Set your exits before the mission':'Itakda ang exits bago pumasok','Recovery is part of training':'Kasama sa training ang recovery','Measure decisions, not lucky streaks':'Suriin ang decisions, hindi lucky streaks','Field glossary':'Mabilis na glossary','Cosmetic badges':'Cosmetic badges','How training works':'Paano gumagana ang training','Before entry':'Bago pumasok','After a result':'Pagkatapos ng result','Trading do’s & don’ts':'Trading do’s at don’ts','Recent habit records':'Recent na habit records','A MOMENT TO CHECK IN':'KUMUSTAHIN ANG SARILI','Am I ready for this decision?':'Handa ba ako sa decision na ito?','Review my journal →':'Balikan ang journal →','Practice a lesson instead →':'Mag-lesson muna →'
 };
+Object.assign(copy.translations,{
+  "t_57875f5ad1b1": "Kulang ang paper balance para sa margin. Bawasan ang dollar risk.",
+  "t_7f450899355a": "Hindi mabasa o ma-save ang training record. Naka-lock ang bagong trades para maprotektahan ito. I-restore ang orihinal mong backup; hindi awtomatikong ire-reset ang progress.",
+  "t_bc2905382407": "Ubos ang HP. Puwede ka pa ring mag-aral at mag-review habang hinihintay ang recovery.",
+  "t_dd36a87e418f": "May mission ka na. Sundin ang naka-lock na plano at balikan ang resulta bago gumawa ng bago.",
+  "t_4426b4e87fe1": "Hindi kailangang mag-trade palagi. Bahagi ng magandang plano ang paghihintay.",
+  "t_aaa584fbb467": "Price > EMA20 > EMA50: pataas ang alignment ng past prices. Posibleng Long continuation, pero hindi tiyak.",
+  "t_ad083e61fd8d": "Hindi aligned ang price at moving averages. Puwedeng maghintay; magkahiwalay na scenario ang Long at Short.",
+  "t_a5832688b483": "I-settle ang uncertain result bilang loss sa orihinal na SL? Conservative paper accounting lang ito, hindi verified na fill. Walang win bonus.",
+  "t_e878d2762bd6": "Conservative o uncertain ang resulta. Hindi kasama sa performance at timing comparison.",
+  "t_9f77ffbd5332": "Ano ang nangyari, at ano ang isang natutuhan mo? Isulat ang susundin o babaguhin sa susunod.",
+  "t_31938f1136c4": "Market practice: bagong buy ask para sa Long o sell bid para sa Short. Basahin ang updated risk bago kumpirmahin.",
+  "t_bbf931d7bedc": "Hihintay ng susunod na hourly close lampas sa entry, saka ng mas huling retest na nag-hold sa tamang side.",
+  "t_1884c4a1b77c": "Limit entry: nasa o mas mababa sa current reference para sa Long; nasa o mas mataas para sa Short.",
+  "t_0c92828c4c9f": "Rule-based overlays · hindi AI prediction · isama ang review prompt para sa eksaktong values",
+  "t_428bbb9d19fa": "Margin ang collateral para sa position. Risk ang tantiyang net loss sa SL, kasama ang chosen costs. Halimbawa: $2 sa $200 ay 1%. Hindi leverage lang ang basehan ng loss.",
+  "t_36028165095a": "Scenario ang suggested setup. Ang breakout ay naghihintay ng hourly close at mas huling retest. Ang limit ay naghihintay ng price touch. Ang market practice ay bagong bid/ask reference pagkatapos ng risk review; puwedeng piliing huwag pumasok.",
+  "t_88ae45024311": "Long: SL sa ibaba at TP sa taas ng entry. Short: kabaligtaran. Naka-lock ang original plan. Buong position ang kino-close sa TP2; reference lang ang TP1.",
+  "t_3bf57166aa65": "Bawat HP damage ay may sariling recovery time. Ang profitable TP ay may EXP, pero hindi nagpapagaling ng HP. Kapag kulang ang HP para sa bagong plano, mag-lesson o review muna.",
+  "t_6712eb43097b": "Nakaplanong exit kapag mali na ang setup; hindi guaranteed ang fill price.",
+  "t_9824ae15d3cd": "Nakaplanong exit sa target; bawas pa ang costs sa net result.",
+  "t_c0200ca081d8": "Collateral na nakalaan sa position; hindi awtomatikong katumbas ng planned loss.",
+  "t_bb64d905a9f1": "Net result ÷ orihinal na dollar risk. Ang −1R ay isang risk budget na nawala.",
+  "t_79fdb9383db1": "ATR: sukat ng recent price ranges o volatility; hindi prediction ng direction.",
+  "t_efec27e4c0fa": "Paper trading lang ito. Unahin ang risk concepts. Sa browser na ito naka-save ang guest progress.",
+  "t_e56c49772c44": "Suriin ang entry, SL, TP, dollar risk at HP. Kumpletuhin ang checks at basahin ang review bago i-lock.",
+  "t_9ce6f822674f": "Isang mission lang bawat oras. Closed minute candles ang basehan; uncertain ang missing o malabong history, hindi awtomatikong panalo.",
+  "t_816164b56739": "Magkasalungat ang dalawang version ng mission. Hindi in-import para maiwasang mapatungan ang resulta.",
+  "t_0860495c4fee": "I-base ang size sa dollar risk at stop distance; magsimula sa maliit na practice budget.",
+  "t_1a1cb56a65da": "Ang EXP, streak o habit score ay hindi patunay na ready ka na sa real money.",
+  "t_296a6447ba4c": "Kapag malaki ang drawdown, balikan ang proseso at bawasan ang exposure.",
+  "t_bc9c72d8ce8f": "Na-document ang plano; hindi ito independent assessment ng kalidad.",
+  "t_337cc5abe0a1": "May cost estimate; puwedeng iba ito sa totoong venue fees at slippage.",
+  "t_c325b0e594e7": "Ihambing ang risk percentage sa pinakahuling closed loss bago ang entry. Kapag walang ganitong loss, nananatili ang puntos.",
+  "t_e0ec7f23bab0": "Puwede pa rin ang guest training. Hindi available ang cloud sign-in sa deployment na ito.",
+  "t_1e81d90b6aaa": "Neon Free · private cloud record · sariling Bantay sign-in",
+  "t_80c8d60f27af": "Mag-sign in para ma-sync sa ibang device. Puwede pa rin ang local training.",
+  "t_7bc5ce7e009e": "Magkasalungat ang versions ng mission. I-export muna ang parehong records bago ayusin.",
+  "t_89f1e5a8530a": "Gamitin ang email ng connected GitHub account mo para sa personal workspace na ito.",
+  "t_644ae74f0da1": [
+    "",
+    " ",
+    ": market paper reference entry. Suriin ang ",
+    " hourly context; mali ang plano sa original SL. Walang breakout confirmation sa custom market entry."
+  ]
+});
+Object.assign(copy.phrases,{
+  "Asia/Manila · Practice anytime": "Asia/Manila · Trade anytime",
+  "Skip to content": "Pumunta sa content",
+  "Sign in and account settings": "Account at save settings",
+  "Train the process. Practice anytime. Matuto from evidence.": "Aralin ang proseso. Practice anumang oras. Matuto sa sariling records.",
+  "Full health · damage recovers after 72 hours": "Full HP · bawat bawas ay may sariling recovery time",
+  "Check entry, SL, TP, risk, leverage and cost values.": "Ilagay ang entry, SL, TP, dollar risk, leverage at cost estimate.",
+  "Closed 1-minute candles determine events; no fabricated tick-by-tick path.": "Closed minute candles ang basehan ng events; hindi iniimbento ang intraminute sequence.",
+  "Active positions keep SL/TP until settled. Checks pause while closed; available history is reconciled on return.": "Nananatili ang SL/TP hanggang ma-settle. Hihinto ang checks kapag sarado ang app; susuriin ang available history pagbalik.",
+  "WAIT FOR CONFIRMATION": "HINTAYIN ANG CONFIRMATION",
+  "Explain trigger, TP1 & expiry": "Paliwanag ng trigger, TP1 at expiry",
+  "Wait for a future hourly close": "Maghintay ng susunod na hourly close",
+  "and a later 1-minute retest touching entry and closing on the holding side. TP1 reference:": "at mas huling minute retest na humipo sa entry at nagsara sa tamang side. TP1 reference:",
+  "; simulator exits fully at TP2. Cancel before entry if SL is touched. Unfilled snapshot expires": "; buong position ang lalabas sa TP2. I-cancel bago entry kapag nahipo ang SL. Expiry ng unfilled plan:",
+  "PHT. Refresh replaces unsaved suggestions.": "PHT. Napapalitan ng refresh ang unsaved suggestions.",
+  "Full exit · TP2": "Buong exit · TP2",
+  "Use ": "Gamitin ang ",
+  " plan →": " na plano →",
+  "immediate paper reference entry. Review the": "market paper entry. Suriin ang",
+  "① Follow the gold and purple lines": "① Sundan ang gold at purple na linya",
+  "Last closed price:": "Huling closed price:",
+  "Moving averages summarize past prices and can lag. The faded last candle is still forming; it does not confirm the trend.": "Buod ng past prices ang moving averages at puwedeng mahuli sa galaw. Forming pa ang faded last candle; hindi iyon trend confirmation.",
+  "② Find the recent price boundaries": "② Hanapin ang recent price boundaries",
+  "is the lowest low of the last 20 closed hourly candles. Resistance": "ang pinakamababang low ng recent closed hourly candles. Ang resistance",
+  "is their highest high. Dashed cyan and pink lines mark them.": "ang pinakamataas na high nila. Cyan at pink dashed lines ang markers.",
+  "A touch does not prove a reversal. Breakout plans wait for a later close and retest; an immediate entry skips that confirmation.": "Hindi proof ng reversal ang isang touch. Naghihintay ng close at retest ang breakout; walang ganitong confirmation ang market entry.",
+  "Gold entry": "Gold na entry",
+  "Red shading is the price distance at risk; green is the target distance.": "Red shading ang distance sa SL; green ang distance sa target.",
+  "The shading shows price distances, not success probability. Estimated net reward/risk:": "Price distance ang shading, hindi success probability. Tantiyang net reward/risk:",
+  "after your chosen costs. SL gaps can increase loss.": "pagkatapos ng chosen costs. Puwedeng mas lumaki ang loss sa gap.",
+  "Choose your thesis before seeing the future. Entry is simulated at the next revealed candle open; gap risk can change the fill. SL is 1.5 ATR and TP is 3 ATR from the current visible close.": "Piliin muna ang direction bago makita ang susunod na candle. Simulated fill sa next candle open; puwedeng mabago ng gap. Rule-based ATR distances ang SL at TP.",
+  "Try to explain it in your own words, then reveal the lesson.": "Ipaliwanag muna sa sarili mong salita, saka buksan ang lesson.",
+  "Reveal lesson & question": "Buksan ang lesson at tanong",
+  "RECALL FIRST": "BALIKAN MUNA",
+  "LEARNED": "NATUTUHAN",
+  "hidden-future exercise": "practice na nakatago ang susunod na candles",
+  "Visible through": "Data hanggang",
+  "future hourly bars revealed. No rewards or health effects.": "susunod na hourly candles ang nabuksan. Walang EXP o HP effect.",
+  "Current paper drawdown": "Kasalukuyang paper drawdown",
+  "largest recorded": "pinakamalaking recorded drawdown",
+  "Not a real-time mark-to-market measure.": "Closed results lang ang basehan, hindi live unrealized P&L.",
+  "Signed in as": "Naka-sign in bilang",
+  "Missions and lessons save to your private cloud record. A changed cloud revision stops stale writes.": "Sa private cloud record mo naka-save ang missions at lessons. Pinipigilan ang stale writes kapag nagbago ang cloud revision.",
+  "Your password goes only to managed Neon Auth through this app's secure sign-in endpoint. Never use an exchange API key here. Existing local progress is merged, not erased.": "Managed Neon Auth ang tumatanggap ng password sa secure sign-in endpoint. Huwag maglagay ng exchange API key dito. Pinagsasama ang progress; hindi binubura ang local records.",
+  "Email from your connected GitHub account": "Email ng connected GitHub account mo",
+  "Bantay password (create a new one for this app)": "Bantay password · gumawa ng sarili para sa app na ito",
+  "Verify email or recover account": "I-verify ang email o i-recover ang account",
+  "DOCUMENTED HABITS SCORE": "SCORE NG DOCUMENTED HABITS",
+  "Opening-minute exit touch may predate the immediate entry; timing cannot be verified.": "Puwedeng nauna sa entry ang exit touch sa opening minute; hindi ma-verify ang sequence.",
+  "Practice using past market moves": "Practice gamit ang past market moves",
+  "No win bonus.": "Walang win bonus.",
+  "Planned loss": "Planned na loss",
+  "LIVE TRAINING MISSION": "KASALUKUYANG PAPER MISSION",
+  "Past price movement": "Galaw ng past prices",
+  "zero risk": "fake money lang",
+  "Trade history": "Mga dating trades",
+  "advanced filters": "karagdagang filters"
+});
+Object.assign(copy.phrases,{'Choose a setup above. You can trade at any hour; one mission at a time.':'Gumawa ng plano sa itaas. Puwede anumang oras; isang mission muna bago ang susunod.','Sign in and account settings':'Account at save settings','Live teaching overlay':'Visual guide sa chart','No trades yet':'Wala pang trades','above':'sa taas ng','below':'sa ibaba ng'});
+Object.assign(copy.phrases,{'Refresh chart data before preparing an entry.':'Hintayin o i-refresh muna ang chart data bago maghanda ng entry.'});
+Object.assign(copy.phrases,{
+  "YOUR BEGINNER LEARNING PATH": "IYONG BEGINNER LEARNING PATH",
+  "About this learning path & sources": "Tungkol sa lessons at sources",
+  "PRACTICE WITHOUT WAITING": "PRACTICE SA PAST DATA",
+  "MEASURE YOUR PROCESS": "BALIKAN ANG PROSESO",
+  "Become a disciplined trader.": "Sanayin ang disiplina sa trading.",
+  "RESULTS ARE FEEDBACK": "MATUTO SA BAWAT RESULTA",
+  "Battle journal & replays": "Journal at mga dating plano",
+  "Previous journal": "Mas lumang journal",
+  "No legacy plans found on this browser.": "Walang mas lumang manual plans sa browser na ito.",
+  "KEEP YOUR PROGRESS": "INGATAN ANG PROGRESS",
+  "TRANSPARENT RULES": "MALINAW NA TRAINING RULES",
+  "KEEP THESE RULES CLOSE": "BALIKAN ANG MGA HABITS",
+  "A drawdown measures decline from the recorded closed-equity peak.": "Drawdown ang pagbaba mula sa pinakamataas na recorded closed balance.",
+  "A training guideline; gaps can exceed the planned loss.": "Practice guideline lang; puwedeng lumampas ang gap loss sa plano.",
+  "A review is recorded, not automatically graded for insight.": "Naka-save ang reflection; hindi awtomatikong sinusukat ang lalim ng sagot.",
+  "No closed positions to score. You can learn and review without opening a trade.": "Wala pang closed result para sa score. Puwedeng mag-lesson at review kahit walang trade.",
+  "Write entry, SL, TP and a reason before entering.": "Isulat muna ang entry, SL, TP at dahilan bago pumasok.",
+  "Do not replace a plan with a social-media tip.": "Huwag palitan ang plano dahil lang sa social-media tip.",
+  "Do not confuse margin or collateral with the loss at SL.": "Ihiwalay ang margin sa planned loss sa SL.",
+  "Keep original exits and accept a planned loss.": "Sundin ang original exits at tanggapin ang planned loss.",
+  "Do not move an invalidation farther away just to avoid being wrong.": "Huwag ilayo ang SL para lang maiwasang tanggapin ang mali.",
+  "Review a loss before considering a separate setup.": "Balikan muna ang loss bago mag-isip ng hiwalay na setup.",
+  "Do not double risk simply to recover what you lost.": "Huwag doblehin ang risk para lang bumawi.",
+  "Allow for fees, spread, slippage and venue-specific funding.": "Maglaan para sa fees, spread, slippage at venue-specific funding.",
+  "Do not treat gross targets as guaranteed net profit.": "Hindi guaranteed net profit ang gross target.",
+  "Record and review wins, losses and uncertain outcomes.": "Itala at balikan ang wins, losses at uncertain results.",
+  "Do not erase bad results or assume the favorable candle order.": "Huwag burahin ang losses o ipagpalagay ang paborableng candle sequence.",
+  "Verify current platform rules and protect passwords, keys and 2FA.": "I-verify ang current platform rules at protektahan ang passwords, keys at 2FA.",
+  "Do not share seed phrases or trust unexpected support links.": "Huwag mag-share ng seed phrase o basta magtiwala sa support links.",
+  "Choose liquid markets you understand and check source timestamps.": "Pumili ng market na naiintindihan mo at may sapat na liquidity; i-check ang oras ng data.",
+  "Do not chase unfamiliar tokens because of hype or stale news.": "Huwag humabol sa hindi kilalang token dahil sa hype o lumang news.",
+  "Notice fatigue, distraction, FOMO and overconfidence.": "Pansinin kung pagod, distracted, takot maiwan o sobrang kumpiyansa.",
+  "Do not treat trading as an obligation; no trade is a valid choice.": "Hindi obligasyon ang trading. Valid ang piliing maghintay.",
+  "Gamitin ang paper practice to evaluate a repeatable process.": "Gamitin ang paper practice para suriin ang prosesong kaya mong ulitin.",
+  "DO ✓": "GAWIN ✓",
+  "DON’T ×": "IWASAN ×",
+  "Plan locked": "Naka-lock ang plano",
+  "Entry pending": "Hintay entry",
+  "Position active": "May open position",
+  "Result / review": "Resulta / review",
+  "Immediate entry": "Market paper entry",
+  "Signed in as": "Naka-sign in bilang",
+  "Dollar risk": "Risk sa USD",
+  "R multiple": "R multiple · result ÷ risk",
+  "Notional": "Notional · exposure",
+  "Act as a patient Taglish paper-trading tutor. Analyze my attached annotated chart visually and cross-check against the supplied numbers. This is educational practice, not a request for a guaranteed signal.": "Maging mahinahong Taglish paper-trading tutor. Suriin ang attached annotated chart at i-cross-check sa ibinigay na numbers. Practice ito; walang hinihinging guaranteed signal.",
+  "Explain: 1) observable trend and uncertainty; 2) support/resistance with visual references; 3) Long, Short and Wait scenarios with clear invalidation; 4) entry vs confirmation, SL, TP and net reward/risk; 5) one short lesson and a comprehension question. Identify numbers you cannot read; do not invent candles, probabilities, news, backtests or order-flow data. No automatic execution. If discussing news, verify separately with current web sources and timestamps. The chart cannot predict a guaranteed winner.": "Ipaliwanag: 1) nakikitang trend at uncertainty; 2) support/resistance na may visual references; 3) Long, Short at Wait scenarios at kailan mali ang plano; 4) entry vs confirmation, SL, TP at net reward/risk; 5) isang maikling lesson at tanong. Sabihin kung hindi mabasa ang number; huwag mag-imbento ng candles, probabilities, news, backtests o order flow. Walang automatic execution. I-verify nang hiwalay ang news gamit ang current sources at timestamps. Walang guaranteed winner sa chart."
+});
+copy.translations.t_e477528a4ac1='Naka-lock ang plano. Hindi mababago ang risk at exits.';copy.translations.t_83e7a9ba0bc9='Paper market entry sa reference ';
+Object.assign(copy.phrases,{
+  "← Back": "← Bumalik",
+  "Next →": "Susunod →",
+  "Finish ✓": "Tapos na ✓",
+  "Close walkthrough": "Isara ang walkthrough",
+  "Checking Neon cloud connection…": "Chine-check ang cloud connection…",
+  "OBSERVE → PLAN → PRACTICE": "SURIIN → MAGPLANO → MAG-PRACTICE",
+  "Choose your arena": "Piliin ang coin na aaralin",
+  "MISSION BRIEFING": "CONTEXT NG CHART",
+  "These three are not aligned: the trend rule says mixed / ranging.": "Hindi aligned ang tatlo: mixed o ranging ang rule-based trend.",
+  "AI chart review with ChatGPT Plus": "Manual chart review gamit ang ChatGPT Plus",
+  "How are these suggestions calculated?": "Paano kinukuwenta ang scenarios?",
+  "Last candle still forming. Swipe chart on phone.": "Forming pa ang last candle. I-swipe ang chart sa phone.",
+  "Selected coin candlestick chart": "Candlestick chart ng napiling coin",
+  "Chart tools": "Mga chart tools",
+  "Chart lesson": "Lesson tungkol sa chart"
+});
+Object.assign(copy.translations,{
+t_7704bfd46b0a:'+'+contentRules.rewards.lesson+' EXP',t_01fdde855627:'Tapos ang knowledge check. +'+contentRules.rewards.lesson+' EXP.',t_14bf0b167e32:'SUSUNOD NA STEP · +'+contentRules.rewards.lesson+' EXP',t_196327f445f9:'Maikling lesson · +'+contentRules.rewards.lesson+' EXP',t_33dd884fb39e:'Tama — tapos ang lesson, +'+contentRules.rewards.lesson+' EXP. ',t_9792712a1fd1:'+'+contentRules.rewards.profitableTp+' win EXP · ',t_8da3728eee69:' · +'+contentRules.rewards.review+' review EXP',t_e7c9608f164d:'I-save ang review · +'+contentRules.rewards.review+' EXP',t_281439363889:'Na-save ang review. +'+contentRules.rewards.review+' EXP.',t_ba8df2fc6758:'Full HP · bawat damage ay bumabalik matapos ang '+contentRules.health.regenHours+' hours',t_06bae9bf1abf:' Lampas sa '+contentRules.risk.warnFraction*100+'% practice guideline ang planned risk.',t_832dfa187311:'Kailangan muna ng '+contentRules.timing.minimumTrades+' trades sa '+contentRules.timing.minimumDays+' PH dates bago magkumpara ng oras.',t_e6fedacf84b3:'Kailangan ng '+contentRules.timing.minimumBinTrades+' trades sa bawat isa ng '+contentRules.timing.minimumBins+' magkakaibang '+contentRules.timing.binHours+'-hour PH windows.'});
+Object.assign(copy.translations,{
+  "t_08500a38d4af": "Kulang ang HP para sa planned SL damage. Bawasan ang dollar risk.",
+  "t_65264a094d6b": "Hindi matukoy ang event sequence kapag kulang o malabo ang market data.",
+  "t_c0940ac236dc": "Buksan ang Paper Arena at pumili ng coin. Basahin ang chart context; hindi pa pumapasok sa market ang scenario.",
+  "t_ff7b3a10e961": "Natapos ang exercise nang walang exit. Hindi panalo ang unfinished position.",
+  "t_3926125b7933": "Simulated ang balance. Training loss ang basehan ng HP at learning ang gantimpala ng EXP. Nasa header ang account at save status.",
+  "t_a4bb171555a0": "Magsimula sa learning path. Balikan muna ang tanong, saka buksan ang lesson at quiz. May paliwanag at retry ang maling sagot; hindi kailangan ng trade.",
+  "t_db7a6b255b03": "Pumili ng BTC, ETH o SOL. Kraken spot reference ang gamit sa paper simulator. I-check ang freshness; puwedeng iba ang futures fill.",
+  "t_364b6b5a2dae": "Gamitin ang EMA, support/resistance at candle inspection para matuto. Rule-based ang built-in tutor; hiwalay at manual ang ChatGPT review.",
+  "t_230912b1325f": "Pumili ng unlocked entry mode at basahin ang SL, TP, dollar risk, margin at HP. Hindi nag-o-open ng trade ang tour; kailangan ng hiwalay na consent.",
+  "t_23e806c1c1a0": "Pagkatapos ng closed result, isulat ang nangyari at natutuhan. Uncertain ang hindi malinaw na history; hindi iyon awtomatikong win.",
+  "t_0066c063108d": "Recorded plans, risk, costs, reviews at post-loss sizing ang score. Basahin ang formula at habits. Magkaiba ang profit at discipline.",
+  "t_1d1a5ee82a7c": "Mag-sign in sa Bantay para sa cloud sync. Sa browser lang ang guest saves. Mag-export ng backup at balikan ang walkthrough anumang oras.",
+  "t_f1830c1c4596": "I-verify muna ang email para sa cloud sync",
+  "t_74adf6a7ddec": [
+    "Sa history mo, ",
+    ":00–",
+    ":00 PHT ang may pinakamataas na average net R (",
+    "R sa ",
+    " trades). Descriptive lang; hindi prediction. Puwede pa ring mag-trade anumang oras."
+  ],
+  "t_4daa953dd19a": [
+    "",
+    " ang naabot sa historical exercise. Price return ",
+    "% bago costs. Replay lang; walang live performance credit."
+  ],
+  "t_93eb5ba6cf6b": [
+    "",
+    " sa ",
+    " closed positions ang sample. ",
+    " may review; ",
+    " pasok sa configured practice risk guideline."
+  ]
+});
+Object.assign(copy.phrases,{'These are simulated levels, not a verified exchange fill.':'Simulated levels lang ito, hindi verified exchange fill.'});
 const originalTranslations=Object.fromEntries(Object.entries(copy.translations).map(([id,text])=>[copy.legacy[id],text]));
 const sortedPhrases=Object.entries(copy.phrases).sort((a,b)=>b[0].length-a[0].length);
 copy.internal=id=>copy.legacy[id];
 copy.userText=text=>{text=String(text??'');const exact=originalTranslations[text];if(exact)return exact;for(const [from,to] of sortedPhrases)if(from!==to&&!text.includes(to))text=text.split(from).join(to);return text};
 copy.markup=text=>text.split(/(<[^>]+>)/g).map((part,i)=>i%2?part.replace(/(aria-label|title|placeholder)="([^"]*)"/g,(_,attr,value)=>attr+'="'+copy.userText(value)+'"'):copy.userText(part)).join('');
 copy.raw=id=>{const value=copy.translations[id]||copy.legacy[id];return typeof value==='string'?copy.markup(value):value};
-copy.format=(id,...args)=>copy.legacy[id].reduce((text,part,i)=>text+(i?String(args[i-1]):'')+copy.markup(part),'');
+copy.format=(id,...args)=>(copy.translations[id]||copy.legacy[id]).reduce((text,part,i)=>text+(i?String(args[i-1]):'')+copy.markup(part),'');
 
 copy.shellOverrides={
 'REAL MARKET DATA':'REAL PRICES · PAPER EXECUTION · WALANG REAL MONEY',
@@ -1321,5 +1532,5 @@ copy.shell=copy.shell.replace(/>([^<>]+)</g,(whole,text)=>{const match=Object.en
 
 copy.shell=copy.markup(copy.shell);
 
-if(typeof module!=='undefined'&&module.exports)module.exports=copy;root.BantayCopy=copy;
+if(typeof module!=='undefined'&&module.exports)module.exports=copy;if(typeof window==='undefined'||typeof module==='undefined'||!module.exports)root.BantayCopy=copy;
 })(typeof globalThis!=='undefined'?globalThis:this);

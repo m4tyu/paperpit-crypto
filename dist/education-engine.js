@@ -51,5 +51,5 @@ function discipline(s){
  let equity=s.baseBalance,peak=equity,maxDrawdown=0;for(const t of closed){equity+=t.pnl;peak=Math.max(peak,equity);maxDrawdown=Math.max(maxDrawdown,peak>0?(peak-equity)/peak*100:0)}
  return {score:rows.length?Math.round(rows.reduce((n,r)=>n+r.score,0)/rows.length):null,count:rows.length,total:closed.length,rows,maxDrawdown,currentDrawdown:peak>0?(peak-equity)/peak*100:0,reviewed:sample.filter(t=>t.review).length,withinRisk:rows.filter(r=>r.parts.risk).length,costed:rows.filter(r=>r.parts.costs).length,steady:rows.filter(r=>r.parts.steady).length};
 }
-const api={units,cards,validateEvents,progress,mergeEvents,discipline,DAY};if(typeof module!=='undefined'&&module.exports)module.exports=api;root.BantayAcademy=api;
+const api={units,cards,validateEvents,progress,mergeEvents,discipline,DAY};if(typeof module!=='undefined'&&module.exports)module.exports=api;if(typeof window==='undefined'||typeof module==='undefined'||!module.exports)root.BantayAcademy=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

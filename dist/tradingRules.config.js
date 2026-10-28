@@ -1,24 +1,24 @@
 (function(root){
 'use strict';
 const rules={
- version:1,legacyCutoverAt:8640000000000000,storageKey:'bantay-academy-v3',uxStorageKey:'bantay-ux-v1',
+ version:1,legacyCutoverAt:1793205713556,storageKey:'bantay-academy-v3',uxStorageKey:'bantay-ux-v1',
  LEVEL_RULES:{0:{maxLeverage:3,orders:['market'],cooldownMinutes:5,research:false,funding:false},1:{maxLeverage:5,orders:['market','limit'],cooldownMinutes:0,research:false,funding:false},2:{maxLeverage:5,orders:['market','limit'],cooldownMinutes:0,research:true,funding:false},3:{maxLeverage:10,orders:['market','limit','breakout'],cooldownMinutes:0,research:true,funding:true}},
  wallet:{initialBalance:200},
- progression:{xpPerLevel:100,maxRuleLevel:3,conceptReward:0},
- risk:{warnFraction:.02,blockFraction:.05,blockAtBoundary:true,requireStopAllLevels:true,defaultDollarRisk:2,minDollarRisk:.01},
+ progression:{xpPerLevel:100,maxRuleLevel:3,conceptReward:0,cosmeticXp:{moon:0,leaf:30,star:100}},
+ risk:{warnFraction:.02,blockFraction:.05,blockAtBoundary:true,requireStopAllLevels:true,defaultDollarRisk:1,minDollarRisk:.01},
  leverage:{minimum:1,default:1,legacyMaximum:100},
  health:{maximum:100,lossMultiplier:500,regenHours:72},
  rewards:{lesson:10,closedPlan:15,profitableTp:50,review:15},
- execution:{oneOpenPosition:true,maxExpiryHours:24,defaultExpiryHours:4,minExpiryHours:.1,maxRoundTripCost:.1,defaultRoundTripCost:.002,riskReviewMs:30000,quoteReviewMs:10000,quoteMaxMs:15000,quoteClockToleranceMs:1000,fetchTimeoutMs:8000,suggestionHours:2,marketFreshMs:120000,checkIntervalMs:30000},
+ execution:{oneOpenPosition:true,maxExpiryHours:24,defaultExpiryHours:4,minExpiryHours:.1,maxRoundTripCost:.1,defaultRoundTripCost:.002,riskReviewMs:120000,quoteReviewMs:30000,quoteMaxMs:35000,quoteClockToleranceMs:1000,fetchTimeoutMs:8000,suggestionHours:2,marketFreshMs:120000,checkIntervalMs:30000},
  liquidation:{model:'isolated-linear-v1',maintenanceMarginRate:.005,closingFeeRate:.0005,stopDistanceBufferFraction:.01},
- analysis:{minimumClosedBars:60,fastEma:20,slowEma:50,atrPeriod:14,rangeBars:20,entryAtrOffset:.1,stopAtrMultiple:1.5,targetR:2},
+ analysis:{minimumClosedBars:60,fastEma:20,slowEma:50,atrPeriod:14,rangeBars:20,entryAtrOffset:.1,stopAtrMultiple:1.5,stopMinimumAtrFraction:.25,targetR:2},
  study:{reviewDays:[1,3,7],retryMinutes:10,maxStrength:3,maxEvents:10000,sessionCards:3,practiceCards:5},
- discipline:{sampleSize:20,planPoints:20,riskPoints:25,costPoints:10,reviewPoints:25,steadyPoints:20,drawdownReviewPercent:20},
+ discipline:{sampleSize:20,planPoints:20,riskPoints:25,costPoints:10,reviewPoints:25,steadyPoints:20,drawdownReviewPercent:20,strongScore:90,developingScore:70},
  timing:{minimumTrades:60,minimumDays:20,minimumBinTrades:15,binHours:4,minimumBins:2},
  fx:{url:'https://api.frankfurter.dev/v2/rate/USD/PHP',maximumAgeDays:7,manualDefault:null},
  limits:{maxTrades:5000,maxEventsPerTrade:1200,maxThesis:3000,minThesis:10,minReview:20,maxReview:3000},
  concepts:['direction','leverage','margin','liquidation','risk']
 };
 function freeze(o){Object.values(o).forEach(v=>{if(v&&typeof v==='object')freeze(v)});return Object.freeze(o)}
-const api=freeze(rules);if(typeof module!=='undefined'&&module.exports)module.exports=api;root.BantayRules=api;
+const api=freeze(rules);if(typeof module!=='undefined'&&module.exports)module.exports=api;if(typeof window==='undefined'||typeof module==='undefined'||!module.exports)root.BantayRules=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
