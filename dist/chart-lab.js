@@ -1,10 +1,10 @@
 // Paper market execution and the free, data-grounded visual tutor.
 let marketQuote=null,pendingMarket=null,marketPreparing=false,chartTopic='trend',chartGeometry=null;
 async function fetchQuote(asset){
- const started=Date.now(),r=await fetch(`https://api.kraken.com/0/public/Ticker?pair=${coins[asset].pair}`,{cache:'no-store',signal:AbortSignal.timeout(8000)});
+ const started=Date.now(),r=await fetch(`https://api.kraken.com/0/public/Ticker?pair=${coins[asset].pair}`,{cache:'no-store',signal:AbortSignal.timeout(BantayRules.execution.fetchTimeoutMs)});
  if(!r.ok)throw Error(globalThis.BantayCopy.raw('t_f14a2f666f01'));
  const j=await r.json(),q=Object.values(j.result||{})[0],bid=Number(q?.b?.[0]),ask=Number(q?.a?.[0]);
- if(j.error?.length||!(bid>0&&ask>=bid)||Date.now()-started>8000)throw Error(globalThis.BantayCopy.raw('t_48000ddf5732'));
+ if(j.error?.length||!(bid>0&&ask>=bid)||Date.now()-started>BantayRules.execution.fetchTimeoutMs)throw Error(globalThis.BantayCopy.raw('t_48000ddf5732'));
  return {asset,bid,ask,at:Date.now()};
 }
 function updateEntryMode(){
@@ -14,11 +14,11 @@ function updateEntryMode(){
 }
 async function prepareNow(direction){
  if(marketPreparing)return;marketPreparing=true;const asset=$('asset').value;
- try{const m=market[asset];if(!m?.analysis||Date.now()-m.fetched>120000)throw Error(globalThis.BantayCopy.raw('t_7e068c96a0fa'));
+ try{const m=market[asset];if(!m?.analysis||Date.now()-m.fetched>BantayRules.execution.marketFreshMs)throw Error(globalThis.BantayCopy.raw('t_7e068c96a0fa'));
  const q=await fetchQuote(asset);if($('asset').value!==asset)throw Error(globalThis.BantayCopy.raw('t_b0edd5bfee1c'));
- const entry=direction==='Long'?q.ask:q.bid,sign=direction==='Long'?1:-1,d=m.analysis.atr*1.5;
- if(entry-sign*d<=0||entry+sign*d*2<=0)throw Error(globalThis.BantayCopy.raw('t_f70942b31cfe'));
- marketQuote=q;loadedSuggestion=null;$('trigger').value='market';$('direction').value=direction;$('entry').value=entry.toFixed(6);$('stop').value=(entry-sign*d).toFixed(6);$('target').value=(entry+sign*d*2).toFixed(6);
+ const entry=direction==='Long'?q.ask:q.bid,sign=direction==='Long'?1:-1,d=m.analysis.atr*BantayRules.analysis.stopAtrMultiple;
+ if(entry-sign*d<=0||entry+sign*d*BantayRules.analysis.targetR<=0)throw Error(globalThis.BantayCopy.raw('t_f70942b31cfe'));
+ marketQuote=q;loadedSuggestion=null;$('trigger').value='market';$('direction').value=direction;$('entry').value=entry.toFixed(6);$('stop').value=(entry-sign*d).toFixed(6);$('target').value=(entry+sign*d*BantayRules.analysis.targetR).toFixed(6);
  $('thesis').value=globalThis.BantayCopy.format('t_644ae74f0da1',asset,direction,m.analysis.trend.toLowerCase());
  ['checkRisk','checkStop','checkTrigger'].forEach(id=>$(id).checked=false);preview();toast(globalThis.BantayCopy.raw('t_d785512b393e'));
  }catch(e){toast(e.message)}finally{marketPreparing=false}
@@ -38,7 +38,7 @@ async function reviewImmediate(p){
 }
 $('planner').onsubmit=async e=>{
  e.preventDefault();const button=$('lockPlan');button.disabled=true;
- try{const p=readPlan(),m=market[p.asset];if(!m?.fetched||Date.now()-m.fetched>120000)throw Error(globalThis.BantayCopy.raw('t_3651ee9158e7'));
+ try{const p=readPlan(),m=market[p.asset];if(!m?.fetched||Date.now()-m.fetched>BantayRules.execution.marketFreshMs)throw Error(globalThis.BantayCopy.raw('t_3651ee9158e7'));
  if(!['checkTrigger','checkRisk','checkStop'].every(id=>$(id).checked))throw Error(globalThis.BantayCopy.raw('t_61182c508958'));
  if(p.trigger==='market'){await reviewImmediate(p);return}
  const latest=await fetchBars(p.asset,1);if(p.trigger==='limit'&&((p.direction==='Long'&&p.entry>latest.at(-1).c)||(p.direction==='Short'&&p.entry<latest.at(-1).c)))throw Error(globalThis.BantayCopy.raw('t_1884c4a1b77c'));
@@ -76,7 +76,7 @@ function updateChartLab(){
  for(let i=0;i<rows.length;i+=Math.ceil(rows.length/4))html+=globalThis.BantayCopy.format('t_144a46ecb1ae',10+i*dx,pht(rows[i].t*1000));
  html+=globalThis.BantayCopy.raw('t_55b2fe2f517e');
  svg.setAttribute('viewBox',globalThis.BantayCopy.raw('t_b48156cd303c'));svg.innerHTML=html;chartGeometry={rows,dx,y};
- const stale=Date.now()-m.fetched>120000,closed=m.rows.at(-2);
+ const stale=Date.now()-m.fetched>BantayRules.execution.marketFreshMs,closed=m.rows.at(-2);
  const lessons={trend:globalThis.BantayCopy.format('t_36a3a91df3d3',cash(closed.c),cash(a.fast),cash(a.slow),a.trend==='Bullish'?globalThis.BantayCopy.raw('t_0178b9afe3a0'):a.trend==='Bearish'?globalThis.BantayCopy.raw('t_0ddb5987def2'):globalThis.BantayCopy.raw('t_27b497b89f27')),levels:globalThis.BantayCopy.format('t_46efa04c23c9',cash(a.support),cash(a.resistance)),risk:plan?globalThis.BantayCopy.format('t_fc0a3b3b852e',plan.planOrigin==='locked'?globalThis.BantayCopy.raw('t_25146109f64f'):globalThis.BantayCopy.raw('t_c91ead40654b'),cash(plan.entry),cash(plan.stop),cash(plan.target),E.sizing(plan).rr.toFixed(2)):globalThis.BantayCopy.raw('t_8ff52e12d18c')};
  $('chartLesson').innerHTML=(stale?globalThis.BantayCopy.raw('t_8531ce5ce766'):'')+lessons[chartTopic];
  const prompt=globalThis.BantayCopy.format('t_e14ee9a436ad',selected,new Date(m.fetched).toISOString(),new Date(a.closedAt).toISOString(),stale?globalThis.BantayCopy.raw('t_7321b0eb40d5'):globalThis.BantayCopy.raw('t_4add7741e3c7'),closed.c,a.fast,a.slow,a.atr,a.support,a.resistance,a.trend,plan?globalThis.BantayCopy.format('t_2d1b92484f41',plan.planOrigin==='locked'?globalThis.BantayCopy.raw('t_4deef05c88fe'):'draft',plan.direction,plan.trigger,plan.entry,plan.stop,plan.target,plan.risk,plan.cost*100,plan.leverage):globalThis.BantayCopy.raw('t_9cfd3e6dd7f5'));

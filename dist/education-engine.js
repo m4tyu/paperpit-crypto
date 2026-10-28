@@ -1,6 +1,7 @@
 /* COPY_BOOTSTRAP */ if(typeof module!=='undefined'&&module.exports)require('./app-copy.js');
 (function(root){
 'use strict';
+const R=typeof module!=='undefined'&&module.exports?require('./tradingRules.config.js'):root.BantayRules;
 const DAY=86400000,dayFormatter=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'});
 const units=[
  {id:'foundations',title:globalThis.BantayCopy.raw('t_1a440114f69a'),icon:'◈',goal:globalThis.BantayCopy.raw('t_cd66278228e4'),check:globalThis.BantayCopy.raw('t_856d5e113c48')},
@@ -32,21 +33,21 @@ const cards=[
  ['practice','practice',globalThis.BantayCopy.raw('t_0c5f357f62b1'),globalThis.BantayCopy.raw('t_1638c5aa5254'),globalThis.BantayCopy.raw('t_ecab0f413081'),globalThis.BantayCopy.raw('t_33b6358eaaf3'),[globalThis.BantayCopy.raw('t_5f301ad27850'),globalThis.BantayCopy.raw('t_ef7928e4f7ec'),globalThis.BantayCopy.raw('t_bc86259dcaad')],1,globalThis.BantayCopy.raw('t_b77d26b08c4d')],
  ['review','practice',globalThis.BantayCopy.raw('t_1e0bb8a5f707'),globalThis.BantayCopy.raw('t_32bf3cc42b00'),globalThis.BantayCopy.raw('t_a6a4e4db322c'),globalThis.BantayCopy.raw('t_47e82c8f325e'),[globalThis.BantayCopy.raw('t_acab3751bfc0'),globalThis.BantayCopy.raw('t_2dd5671985c5'),globalThis.BantayCopy.raw('t_b04780daaed2')],2,globalThis.BantayCopy.raw('t_5653539d9dbe')]
 ].map(([id,unit,title,recall,text,question,options,answer,explanation])=>({id,unit,title,recall,text,question,options,answer,explanation}));
-function validateEvents(events){if(!Array.isArray(events)||events.length>10000)throw Error(globalThis.BantayCopy.internal('t_447e9829e751'));const ids=new Set();for(const e of events){const c=e&&cards.find(c=>c.id===e.card);if(!e||typeof e.id!=='string'||e.id.length>80||!e.id||ids.has(e.id)||!c||!Number.isInteger(e.choice)||e.choice<0||e.choice>=c.options.length||!Number.isFinite(e.at)||e.at<0||e.at>8640000000000000)throw Error(globalThis.BantayCopy.internal('t_228f65d8663b'));ids.add(e.id)}return events}
+function validateEvents(events){if(!Array.isArray(events)||events.length>R.study.maxEvents)throw Error(globalThis.BantayCopy.internal('t_447e9829e751'));const ids=new Set();for(const e of events){const c=e&&cards.find(c=>c.id===e.card);if(!e||typeof e.id!=='string'||e.id.length>80||!e.id||ids.has(e.id)||!c||!Number.isInteger(e.choice)||e.choice<0||e.choice>=c.options.length||!Number.isFinite(e.at)||e.at<0||e.at>8640000000000000)throw Error(globalThis.BantayCopy.internal('t_228f65d8663b'));ids.add(e.id)}return events}
 function progress(events=[],now=Date.now()){
  validateEvents(events);const byCard=Object.fromEntries(cards.map(c=>[c.id,{complete:false,strength:0,due:null,attempts:0,misses:0}]));
  for(const e of [...events].sort((a,b)=>a.at-b.at||a.id.localeCompare(b.id))){const p=byCard[e.card],c=cards.find(c=>c.id===e.card);p.attempts++;
- if(e.choice===c.answer){p.complete=true;if(p.due==null||e.at>=p.due){p.strength=Math.min(3,p.strength+1);p.due=e.at+[DAY,3*DAY,7*DAY][p.strength-1]}}
- else{p.misses++;p.strength=0;p.due=e.at+10*60000}}
+ if(e.choice===c.answer){p.complete=true;if(p.due==null||e.at>=p.due){p.strength=Math.min(R.study.maxStrength,p.strength+1);p.due=e.at+R.study.reviewDays[p.strength-1]*DAY}}
+ else{p.misses++;p.strength=0;p.due=e.at+R.study.retryMinutes*60000}}
  const completed=cards.filter(c=>byCard[c.id].complete).map(c=>c.id),due=cards.filter(c=>byCard[c.id].due!=null&&byCard[c.id].due<=now).map(c=>c.id);
  const days=new Set(events.map(e=>dayFormatter.format(e.at)));
- return {byCard,completed,due,studyDays:days.size,xp:completed.length*10,next:cards.find(c=>!byCard[c.id].complete)?.id||null};
+ return {byCard,completed,due,studyDays:days.size,xp:completed.length*R.rewards.lesson,next:cards.find(c=>!byCard[c.id].complete)?.id||null};
 }
 function mergeEvents(a=[],b=[]){validateEvents(a);validateEvents(b);const map=new Map(a.map(e=>[e.id,e]));for(const e of b){const prior=map.get(e.id);if(prior&&(prior.card!==e.card||prior.choice!==e.choice||prior.at!==e.at))throw Error(globalThis.BantayCopy.internal('t_93f47d653f43'));map.set(e.id,e)}const result=[...map.values()].sort((a,b)=>a.at-b.at||a.id.localeCompare(b.id));validateEvents(result);return result}
 function discipline(s){
- const closed=s.trades.filter(t=>t.status==='closed').sort((a,b)=>a.closedAt-b.closedAt||a.id.localeCompare(b.id)),sample=closed.slice(-20);
+ const closed=s.trades.filter(t=>t.status==='closed').sort((a,b)=>a.closedAt-b.closedAt||a.id.localeCompare(b.id)),sample=closed.slice(-R.discipline.sampleSize);
  const rows=sample.map(t=>{const prior=closed.filter(x=>x.closedAt<=t.createdAt&&x.id!==t.id).at(-1),ratio=t.risk/t.balanceAtEntry;
- const parts={plan:typeof t.thesis==='string'&&t.thesis.trim().length>=10?20:0,risk:ratio<=.020000001?25:0,costs:t.cost>0?10:0,review:!!t.review?25:0,steady:!prior||prior.pnl>=0||ratio<=prior.risk/prior.balanceAtEntry+1e-9?20:0};return {id:t.id,score:Object.values(parts).reduce((a,b)=>a+b,0),parts,riskPercent:ratio*100};});
+ const parts={plan:typeof t.thesis==='string'&&t.thesis.trim().length>=R.limits.minThesis?R.discipline.planPoints:0,risk:ratio<=R.risk.warnFraction+1e-9?R.discipline.riskPoints:0,costs:t.cost>0?R.discipline.costPoints:0,review:!!t.review?R.discipline.reviewPoints:0,steady:!prior||prior.pnl>=0||ratio<=prior.risk/prior.balanceAtEntry+1e-9?R.discipline.steadyPoints:0};return {id:t.id,score:Object.values(parts).reduce((a,b)=>a+b,0),parts,riskPercent:ratio*100};});
  let equity=s.baseBalance,peak=equity,maxDrawdown=0;for(const t of closed){equity+=t.pnl;peak=Math.max(peak,equity);maxDrawdown=Math.max(maxDrawdown,peak>0?(peak-equity)/peak*100:0)}
  return {score:rows.length?Math.round(rows.reduce((n,r)=>n+r.score,0)/rows.length):null,count:rows.length,total:closed.length,rows,maxDrawdown,currentDrawdown:peak>0?(peak-equity)/peak*100:0,reviewed:sample.filter(t=>t.review).length,withinRisk:rows.filter(r=>r.parts.risk).length,costed:rows.filter(r=>r.parts.costs).length,steady:rows.filter(r=>r.parts.steady).length};
 }

@@ -2,7 +2,7 @@ import {createAuthClient} from '@neondatabase/auth';
 import {mergeSnapshots,canonical} from '../lib/cloud-record.cjs';
 const client=createAuthClient(location.origin+'/api/auth'),bridge=window.BantayBridge;
 let user=null,account=null,checked=false,ready=false,busy=false,blocked=false,message=globalThis.BantayCopy.raw('t_703f7155f795');
-const byId=id=>document.getElementById(id),hasProgress=s=>s.trades.length>0||s.lessons.length>0||(s.studyEvents||[]).length>0||(s.guideStep||0)>0;
+const byId=id=>document.getElementById(id),hasProgress=s=>(s.safetyConcepts||[]).length>0||!!s.preferences||s.trades.length>0||s.lessons.length>0||(s.studyEvents||[]).length>0||(s.guideStep||0)>0;
 async function request(method,body){const res=await fetch('/api/progress',{method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,credentials:'same-origin',signal:AbortSignal.timeout(20000)});const data=await res.json();if(!res.ok){const err=Error(data.error||globalThis.BantayCopy.raw('t_b1f5bb017e91'));err.status=res.status;throw err}return data}
 function accountHeader(){
  const host=byId('accountProfile');if(!host)return;
