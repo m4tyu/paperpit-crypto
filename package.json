@@ -15,5 +15,8 @@
     "build": "node scripts/build.cjs",
     "test": "node run-tests.cjs",
     "dev": "node --env-file=.env.local scripts/dev.cjs"
+  },
+  "devDependencies": {
+    "acorn": "8.19.0"
   }
 }
