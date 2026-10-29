@@ -25,7 +25,7 @@ function paintSafety(){
 }
 window.BantaySafetyUI.refreshFx=refreshFx;
 function updateTradeReadiness(){const m=market[$('asset').value],ready=!!m?.analysis&&Date.now()-m.fetched<=Rules.execution.marketFreshMs;for(const id of ['simpleLong','simpleShort'])$(id).disabled=!ready||marketPreparing;if($('preparationStatus'))$('preparationStatus').textContent=ready?Copy.safety.marketReady:Copy.safety.marketWaiting}
-function updateScenarioLocks(){const unlocked=userRules().orders.includes('breakout');$('scenarioLock').hidden=unlocked;const m=market[selected],stale=!m?.analysis||Date.now()-m.fetched>Rules.execution.marketFreshMs||Date.now()>m.analysis.expiresAt;for(const button of $('suggestions').querySelectorAll('button'))button.disabled=!unlocked||stale}
+function updateScenarioLocks(){const unlocked=userRules().orders.includes('breakout');$('scenarioLock').hidden=unlocked;const m=market[selected],stale=!m?.analysis||Date.now()-m.fetched>Rules.execution.marketFreshMs||Date.now()>m.analysis.expiresAt;for(const button of $('suggestions').querySelectorAll('[data-use-plan]'))button.disabled=!unlocked||stale}
 buildRiskReview();
 const scenarioLock=newElement('p','progression-note',Copy.safety.scenarioLock(Number(Object.keys(Rules.LEVEL_RULES).find(key=>Rules.LEVEL_RULES[key].orders.includes('breakout')))));scenarioLock.id='scenarioLock';$('suggestions').before(scenarioLock);const originalAnalysisSafety=renderAnalysis;renderAnalysis=function(){originalAnalysisSafety();updateScenarioLocks()};updateScenarioLocks();
 const preparationNote=newElement('p','caption',Copy.safety.marketWaiting);preparationNote.id='preparationStatus';preparationNote.setAttribute('role','status');document.querySelector('.direction-buttons').after(preparationNote);
