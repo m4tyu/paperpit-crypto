@@ -4,6 +4,7 @@ const rules={
  version:1,legacyCutoverAt:1793205713556,storageKey:'bantay-academy-v3',uxStorageKey:'bantay-ux-v1',
  LEVEL_RULES:{0:{maxLeverage:3,orders:['market'],cooldownMinutes:5,research:false,funding:false},1:{maxLeverage:5,orders:['market','limit'],cooldownMinutes:0,research:false,funding:false},2:{maxLeverage:5,orders:['market','limit'],cooldownMinutes:0,research:true,funding:false},3:{maxLeverage:10,orders:['market','limit','breakout'],cooldownMinutes:0,research:true,funding:true}},
  wallet:{initialBalance:200},
+ arenaUI:{bubble:{enabled:true,hiddenPages:['missions'],diameterPx:56,gapPx:12,mobileNavPx:76}},
  progression:{xpPerLevel:100,maxRuleLevel:3,conceptReward:0,cosmeticXp:{moon:0,leaf:30,star:100}},
  risk:{warnFraction:.02,blockFraction:.05,blockAtBoundary:true,requireStopAllLevels:true,defaultDollarRisk:1,minDollarRisk:.01},
  leverage:{minimum:1,default:1,legacyMaximum:100},

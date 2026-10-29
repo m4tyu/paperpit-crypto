@@ -42,13 +42,13 @@ $('planner').onsubmit=async e=>{
  if(!['checkTrigger','checkRisk','checkStop'].every(id=>$(id).checked))throw Error(globalThis.BantayCopy.raw('t_61182c508958'));
  if(p.trigger==='market'){await reviewImmediate(p);return}
  const latest=await fetchBars(p.asset,1);if(p.trigger==='limit'&&((p.direction==='Long'&&p.entry>latest.at(-1).c)||(p.direction==='Short'&&p.entry<latest.at(-1).c)))throw Error(globalThis.BantayCopy.raw('t_1884c4a1b77c'));
- await mutate(s=>E.arm(s,p));loadedSuggestion=null;toast(globalThis.BantayCopy.raw('t_5fe17544f947'));$('activePanel').scrollIntoView({behavior:'smooth'});trackMission();
+ await mutate(s=>E.arm(s,p));loadedSuggestion=null;toast(globalThis.BantayCopy.raw('t_5fe17544f947'));if(window.BantayMissionUI)BantayMissionUI.open();else $('activePanel').scrollIntoView({behavior:'smooth'});trackMission();
  }catch(err){toast(err.message)}finally{preview()}
 };
 $('confirmMarketEntry').onclick=async()=>{
  const button=$('confirmMarketEntry');if(!pendingMarket||button.disabled)return;button.disabled=true;
  try{if(Date.now()-pendingMarket.quoteAt>10000){await reviewImmediate(pendingMarket);$('marketEntryError').textContent=globalThis.BantayCopy.raw('t_b6e908c8d7ea');return}
- const p=structuredClone(pendingMarket);await mutate(s=>E.arm(s,p));pendingMarket=null;loadedSuggestion=null;$('marketEntryDialog').close();toast(globalThis.BantayCopy.raw('t_23e6b67135a8'));$('activePanel').scrollIntoView({behavior:'smooth'});trackMission();
+ const p=structuredClone(pendingMarket);await mutate(s=>E.arm(s,p));pendingMarket=null;loadedSuggestion=null;$('marketEntryDialog').close();toast(globalThis.BantayCopy.raw('t_23e6b67135a8'));if(window.BantayMissionUI)BantayMissionUI.open();else $('activePanel').scrollIntoView({behavior:'smooth'});trackMission();
  }catch(e){$('marketEntryError').textContent=e.message}finally{button.disabled=false;preview()}
 };
 for(const id of ['closeMarketEntry','cancelMarketEntry'])$(id).onclick=()=>{$('marketEntryDialog').close();pendingMarket=null};
