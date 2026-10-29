@@ -1,7 +1,7 @@
 // A single app-root position store. Never reads page geometry or handles scroll.
 const BubblePosition=BantayBubblePosition;
 let bubblePoint=null,bubbleDrag=null,bubbleSuppressClick=false,bubbleKeyboardMoved=false,bubbleSnapTimer=null;
-function readBubblePosition(){try{return BubblePosition.read(localStorage,Rules.uxStorageKey)}catch{return null}}
+function readBubblePosition(){return state.accountPrefs?.bubblePosition?.value||null}
 let bubbleSavedPreference=JSON.stringify(readBubblePosition());
 function initializeBubblePosition(bubble){
  const config=Rules.arenaUI.bubble,size=Math.max(config.minimumTapPx,config.diameterPx);
@@ -14,13 +14,13 @@ function initializeBubblePosition(bubble){
  attachBubbleDrag(bubble);buildBubbleSettings();
  window.addEventListener('resize',clampBubbleViewport);
  window.visualViewport?.addEventListener('resize',clampBubbleViewport);
- window.addEventListener('storage',event=>{if(event.key!==Rules.uxStorageKey||bubbleDrag)return;const pref=readBubblePosition();if(JSON.stringify(pref)===bubbleSavedPreference)return;bubbleSavedPreference=JSON.stringify(pref);bubblePoint=BubblePosition.restore(pref,bubbleBounds());paintBubblePosition()});
+ 
 }
-function bubbleBounds(){const measure=$('bubbleViewportMeasure'),style=getComputedStyle(measure),nav=document.querySelector('.mobile-dock');return BubblePosition.bounds({width:document.documentElement.clientWidth,height:Math.min(measure.getBoundingClientRect().height,window.visualViewport?.height||document.documentElement.clientHeight),safeLeft:parseFloat(style.paddingLeft)||0,safeRight:parseFloat(style.paddingRight)||0,safeTop:parseFloat(style.paddingTop)||0,safeBottom:parseFloat(style.paddingBottom)||0,navHeight:nav&&getComputedStyle(nav).display!=='none'?Rules.arenaUI.bubble.mobileNavPx:0},Rules.arenaUI.bubble)}
-function paintBubblePosition(){const bubble=$('openTradesBubble');if(!bubble||!bubblePoint)return;bubble.style.left=bubblePoint.x+'px';bubble.style.top=bubblePoint.y+'px';bubble.style.right='auto';bubble.style.bottom='auto';document.body.classList.toggle('bubble-left',bubblePoint.edge==='left');window.BantayHeaderUI?.bubbleMoved(bubblePoint)}
+function bubbleBounds(){const measure=$('bubbleViewportMeasure'),style=getComputedStyle(measure),nav=document.querySelector('.mobile-dock');return BubblePosition.bounds({width:document.documentElement.clientWidth,height:Math.min(measure.getBoundingClientRect().height,window.visualViewport?.height||document.documentElement.clientHeight),safeLeft:parseFloat(style.paddingLeft)||0,safeRight:parseFloat(style.paddingRight)||0,safeTop:parseFloat(style.paddingTop)||0,safeBottom:parseFloat(style.paddingBottom)||0,navHeight:nav&&getComputedStyle(nav).display!=='none'?Math.max(Rules.arenaUI.bubble.mobileNavPx,nav.offsetHeight):0},{...Rules.arenaUI.bubble,headerReservePx:Math.max(Rules.arenaUI.bubble.headerReservePx,(document.querySelector('.topbar')?.offsetHeight||0)+Rules.arenaUI.bubble.gapPx)})}
+function paintBubblePosition(){const bubble=$('openTradesBubble');if(!bubble||!bubblePoint)return;bubble.style.left='0';bubble.style.top='0';bubble.style.right='auto';bubble.style.bottom='auto';bubble.style.transform=`translate3d(${bubblePoint.x}px,${bubblePoint.y}px,0)`}
 function stopBubbleSnap(){clearTimeout(bubbleSnapTimer);$('openTradesBubble').classList.remove('is-snapping')}
 function clampBubbleViewport(){if(!bubblePoint)return;stopBubbleSnap();if(bubbleDrag){bubblePoint=bubbleDrag.origin;bubbleDrag=null;$('openTradesBubble').classList.remove('is-dragging');bubbleSuppressClick=true}const next=BubblePosition.resized(bubblePoint,bubbleBounds());if(next.x!==bubblePoint.x||next.y!==bubblePoint.y){bubblePoint=next;paintBubblePosition()}}
-function saveBubblePosition(reset=false){const pref=reset?null:BubblePosition.encode(bubblePoint,bubbleBounds());let saved=false;try{saved=BubblePosition.write(localStorage,Rules.uxStorageKey,pref)}catch{}bubbleSavedPreference=JSON.stringify(pref);$('bubblePositionStatus').textContent=saved?Copy.bubble.saved:Copy.bubble.unsaved}
+function saveBubblePosition(reset=false){const pref=reset?null:BubblePosition.encode(bubblePoint,bubbleBounds());bubbleSavedPreference=JSON.stringify(pref);window.BantayApp?.preference('bubblePosition',pref);if($('bubblePositionStatus'))$('bubblePositionStatus').textContent=Copy.v3.syncing}
 function finishBubbleDrag(event,cancel=false){if(!bubbleDrag||event.pointerId!==bubbleDrag.id)return;const drag=bubbleDrag;bubbleDrag=null;const bubble=$('openTradesBubble');bubble.classList.remove('is-dragging');bubbleSuppressClick=drag.moved;if(cancel){bubblePoint=drag.origin;paintBubblePosition();return}if(!drag.moved)return;
  bubblePoint=BubblePosition.snap(bubblePoint,bubbleBounds());bubble.classList.add('is-snapping');paintBubblePosition();saveBubblePosition();bubbleSnapTimer=setTimeout(()=>bubble.classList.remove('is-snapping'),Rules.arenaUI.bubble.snapDurationMs);
 }
@@ -36,4 +36,4 @@ function attachBubbleDrag(bubble){
  const finishKeys=()=>{if(bubbleKeyboardMoved){bubbleKeyboardMoved=false;saveBubblePosition()}};
  bubble.addEventListener('keyup',finishKeys);bubble.addEventListener('blur',finishKeys);
 }
-function buildBubbleSettings(){const panel=newElement('article','panel bubble-position-settings');panel.append(newElement('h3','',Copy.bubble.settings),newElement('p','',Copy.bubble.help),newElement('p','caption',Copy.bubble.local));const reset=newElement('button','secondary',Copy.bubble.reset);reset.type='button';reset.id='resetBubblePosition';reset.onclick=()=>{stopBubbleSnap();bubblePoint=BubblePosition.restore(null,bubbleBounds());paintBubblePosition();saveBubblePosition(true)};const status=newElement('p','caption');status.id='bubblePositionStatus';status.setAttribute('role','status');panel.append(reset,status);document.querySelector('.risk-settings').before(panel)}
+function buildBubbleSettings(){}
