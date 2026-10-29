@@ -10,6 +10,7 @@ const rules={
  leverage:{minimum:1,default:1,legacyMaximum:100},
  health:{maximum:100,lossMultiplier:500,regenHours:72},
  rewards:{lesson:10,closedPlan:15,profitableTp:50,review:15},
+ manualClose:{version:1,profitMaxXp:25,minimumRewardHoldMs:60000,reasons:['take-profit','cut-loss','setup-invalidated','reduce-risk']},
  execution:{oneOpenPosition:true,maxExpiryHours:24,defaultExpiryHours:4,minExpiryHours:.1,maxRoundTripCost:.1,defaultRoundTripCost:.002,riskReviewMs:120000,quoteReviewMs:30000,quoteMaxMs:35000,quoteClockToleranceMs:1000,fetchTimeoutMs:8000,suggestionHours:2,marketFreshMs:120000,checkIntervalMs:30000},
  liquidation:{model:'isolated-linear-v1',maintenanceMarginRate:.005,closingFeeRate:.0005,stopDistanceBufferFraction:.01},
  analysis:{minimumClosedBars:60,fastEma:20,slowEma:50,atrPeriod:14,rangeBars:20,entryAtrOffset:.1,stopAtrMultiple:1.5,stopMinimumAtrFraction:.25,targetR:2},
