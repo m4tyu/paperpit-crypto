@@ -5,7 +5,7 @@ const R=typeof module!=='undefined'&&module.exports?require('./tradingRules.conf
 const Study=typeof module!=='undefined'&&module.exports?require('./education-engine.js'):root.BantayAcademy;
 const REGEN=R.health.regenHours*60*60*1000,OPEN=['watching','waiting','queued','active','uncertain'];
 const finite=x=>typeof x==='number'&&Number.isFinite(x);
-function fresh(){return {version:3,startedAt:Date.now(),baseBalance:R.wallet.initialBalance,trades:[],schemaMinor:R.version,safetyConcepts:[],preferences:null,lessons:[],studyEvents:[],guideStep:0,cosmetic:'moon',revision:0}}
+function fresh(){return {version:3,startedAt:Date.now(),baseBalance:R.wallet.initialBalance,trades:[],schemaMinor:R.version,safetyConcepts:[],preferences:null,locale:null,lessons:[],studyEvents:[],guideStep:0,cosmetic:'moon',revision:0}}
 function health(state,now=Date.now()){const damage=state.trades.filter(t=>t.status==='closed'&&t.pnl<0).map(t=>({amount:Math.min(R.health.maximum,-t.pnl/t.balanceAtEntry*R.health.lossMultiplier),returnsAt:t.closedAt+REGEN})).filter(d=>d.returnsAt>now);return {hp:Math.max(0,R.health.maximum-damage.reduce((a,d)=>a+d.amount,0)),damage,next:damage.length?Math.min(...damage.map(d=>d.returnsAt)):null}}
 function balance(s){return s.baseBalance+s.trades.filter(t=>t.status==='closed').reduce((n,t)=>n+t.pnl,0)}
 function xp(s){return (s.safetyConcepts||[]).length*R.progression.conceptReward+Study.progress(s.studyEvents||[]).xp+s.lessons.length*R.rewards.lesson+s.trades.filter(t=>t.status==='closed').reduce((n,t)=>n+R.rewards.closedPlan+(t.outcome==='tp'&&t.pnl>0?R.rewards.profitableTp:0)+(t.review?R.rewards.review:0),0)}
@@ -71,11 +71,12 @@ function assertPlan(s,p,now=Date.now(),requireReview=false){
 function validateSafetyState(s){
  if(s.schemaMinor!=null&&s.schemaMinor!==R.version)throw ruleError('preview');
  if(s.safetyConcepts!=null&&(!Array.isArray(s.safetyConcepts)||new Set(s.safetyConcepts).size!==s.safetyConcepts.length||s.safetyConcepts.some(id=>!R.concepts.includes(id))))throw ruleError('concepts');
+ if(s.locale!=null&&!globalThis.BantayCopy.validLocale(s.locale))throw Error(globalThis.BantayCopy.localeUI.invalid);
  const prefs=s.preferences;if(prefs!=null&&(!finite(prefs.maxLeverage)||!Number.isInteger(prefs.maxLeverage)||prefs.maxLeverage<R.leverage.minimum||prefs.maxLeverage>R.leverage.legacyMaximum||!finite(prefs.updatedAt)||prefs.phpRate!=null&&(!finite(prefs.phpRate)||prefs.phpRate<=0)))throw ruleError('leverage');
  for(const t of s.trades){if(t.rulesVersion==null)continue;if(t.rulesVersion!==R.version||!Number.isInteger(t.ruleLevel)||!R.LEVEL_RULES[t.ruleLevel])throw ruleError('leverage');const rule=R.LEVEL_RULES[t.ruleLevel];if(t.leverage>rule.maxLeverage||!rule.orders.includes(t.trigger))throw ruleError('order');if(R.risk.blockAtBoundary?t.risk/t.balanceAtEntry>=R.risk.blockFraction-1e-12:t.risk/t.balanceAtEntry>R.risk.blockFraction)throw ruleError('risk');const liq=liquidation(t);if(t.liquidationEstimate!==liq||!safeStop(t,liq))throw ruleError('liqStop');const r=t.riskReview;if(r?.accepted!==true||!finite(r.acceptedAt)||t.createdAt-r.acceptedAt>R.execution.riskReviewMs||r.acceptedAt>t.createdAt+R.execution.quoteClockToleranceMs||r.fingerprint!==reviewFingerprint(t,t.balanceAtEntry))throw ruleError('preview')}
  return s;
 }
-function migrate(s){validate(s);return {...s,schemaMinor:R.version,safetyConcepts:[...(s.safetyConcepts||[])],preferences:s.preferences||null}}
+function migrate(s){validate(s);return {...s,schemaMinor:R.version,safetyConcepts:[...(s.safetyConcepts||[])],preferences:s.preferences||null,locale:s.locale||null}}
 
 const api={level,levelRules,leverageCap,conceptsComplete,cooldown,liquidation,safeStop,reviewFingerprint,makeReview,assertPlan,migrate,validateSafetyState,fresh,health,balance,xp,stats,sizing,arm,advance,settle,cancel,review,timing,validate,OPEN,REGEN};if(typeof module!=='undefined'&&module.exports)module.exports=api;if(typeof window==='undefined'||typeof module==='undefined'||!module.exports)root.BantayTraining=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
