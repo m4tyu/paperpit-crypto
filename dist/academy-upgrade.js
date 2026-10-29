@@ -13,7 +13,7 @@ function startStudy(ids){if(!ids.length)return;studyQueue=[...ids];studyPosition
 function showStudyRound(){
  studyAnswered=false;const c=Academy.cards.find(c=>c.id===studyQueue[studyPosition]);$('studyNext').hidden=true;$('studyFeedback').textContent='';
  if(!c){$('studyTitle').textContent=globalThis.BantayCopy.raw('t_569c1792902d');$('studyRoundLabel').textContent=globalThis.BantayCopy.raw('t_f7345a6404be');$('studyRound').innerHTML=globalThis.BantayCopy.raw('t_bdf5d59d2e9d');$('studyToDiscipline').onclick=()=>$('studyDialog').close();return}
- $('studyRoundLabel').textContent=`${Academy.units.find(u=>u.id===c.unit).title} · ${studyPosition+1} / ${studyQueue.length}`;$('studyTitle').textContent=c.title;
+ $('studyRoundLabel').textContent=`${BantayCopy.v3.lesson} ${Academy.cards.findIndex(x=>x.id===c.id)+1} ${BantayCopy.v3.of} ${Academy.cards.length}`;$('studyTitle').textContent=c.title;
  const order=c.options.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
  $('studyRound').innerHTML=globalThis.BantayCopy.format('t_59f293ddd998',c.recall,c.text,c.question,order.map(i=>globalThis.BantayCopy.format('t_3b63a32e33fa',i,c.options[i])).join(''));
  $('revealStudy').onclick=()=>{$('studyMaterial').hidden=false;$('revealStudy').disabled=true};
@@ -21,16 +21,13 @@ function showStudyRound(){
 }
 async function answerStudy(card,choice){
  if(studyAnswered||studySaving)return;studySaving=true;const event={id:crypto.randomUUID(),card:card.id,choice,at:Date.now()},before=studyStatus().completed.includes(card.id),correct=choice===card.answer;
- $('studyRound').querySelectorAll('[data-choice]').forEach(b=>b.disabled=true);
- try{await mutate(s=>{s.studyEvents=Academy.mergeEvents(s.studyEvents||[],[event])});studyAnswered=true;
- $('studyRound').querySelectorAll('[data-choice]').forEach(b=>{b.classList.toggle('correct',Number(b.dataset.choice)===card.answer);b.classList.toggle('incorrect',!correct&&Number(b.dataset.choice)===choice)});
- $('studyFeedback').className=correct?globalThis.BantayCopy.raw('t_16c62e6f1595'):globalThis.BantayCopy.raw('t_edc7d0430b1e');
- $('studyFeedback').textContent=(correct?(before?globalThis.BantayCopy.raw('t_c1a6f191c336'):globalThis.BantayCopy.raw('t_33dd884fb39e')):globalThis.BantayCopy.raw('t_23f05150cb90')+card.options[card.answer]+'. ')+card.explanation;
- if(!correct&&studyQueue.filter(id=>id===card.id).length<2)studyQueue.push(card.id);
- $('studyNext').textContent=studyPosition+1<studyQueue.length?globalThis.BantayCopy.raw('t_144774fc2197'):globalThis.BantayCopy.raw('t_95ac6ebff3a2');$('studyNext').hidden=false;$('studyFeedback').scrollIntoView({behavior:'smooth',block:'center'});
- }catch(e){$('studyFeedback').textContent=globalThis.BantayCopy.raw('t_99dcb5dedecf')+e.message;$('studyRound').querySelectorAll('[data-choice]').forEach(b=>b.disabled=false)}finally{studySaving=false}
+ const buttons=[...$('studyRound').querySelectorAll('[data-choice]')];buttons.forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed',String(Number(b.dataset.choice)===choice));b.classList.toggle('correct',Number(b.dataset.choice)===card.answer);b.classList.toggle('incorrect',!correct&&Number(b.dataset.choice)===choice)});
+ $('studyFeedback').className=correct?BantayCopy.raw('t_16c62e6f1595'):BantayCopy.raw('t_edc7d0430b1e');
+ $('studyFeedback').textContent=(correct?(before?BantayCopy.raw('t_c1a6f191c336'):BantayCopy.raw('t_33dd884fb39e')):BantayCopy.raw('t_23f05150cb90')+card.options[card.answer]+'. ')+card.explanation;
+ try{await mutate(s=>{s.studyEvents=Academy.mergeEvents(s.studyEvents||[],[event])});studyAnswered=true;if(!correct&&studyQueue.filter(id=>id===card.id).length<2)studyQueue.push(card.id);const index=Academy.cards.findIndex(x=>x.id===card.id),last=index===Academy.cards.length-1;$('studyNext').textContent=correct?(last?BantayCopy.v3.lastLesson:BantayCopy.v3.nextLesson):BantayCopy.ui.next;$('studyNext').hidden=false;
+ }catch(error){$('studyFeedback').textContent+=' '+BantayCopy.v3.saveFailure;buttons.forEach(b=>b.disabled=false)}finally{studySaving=false}
 }
-$('studyNext').onclick=()=>{if(studySaving)return;studyPosition++;showStudyRound()};
+$('studyNext').onclick=()=>{if(studySaving)return;const id=studyQueue[studyPosition],index=Academy.cards.findIndex(c=>c.id===id);if(!studyStatus().completed.includes(id)){showStudyRound();return}if(index===Academy.cards.length-1){$('studyDialog').close();location.hash='lobby';return}studyQueue=[Academy.cards[index+1].id];studyPosition=0;showStudyRound()};
 $('closeStudy').onclick=()=>{if(!studySaving)$('studyDialog').close()};$('studyDialog').addEventListener('cancel',e=>{if(studySaving)e.preventDefault()});
 $('continueStudy').onclick=()=>{const p=studyStatus(),newCards=Academy.cards.filter(c=>!p.completed.includes(c.id)).map(c=>c.id);startStudy((newCards.length?newCards:Academy.cards.map(c=>c.id)).slice(0,BantayRules.study.sessionCards))};
 $('reviewStudy').onclick=()=>{const p=studyStatus(),learned=Academy.cards.filter(c=>p.completed.includes(c.id)).map(c=>c.id),pool=p.due.length?p.due:learned.length?learned:Academy.cards.map(c=>c.id);startStudy(pool.slice(0,BantayRules.study.practiceCards))};
@@ -67,5 +64,5 @@ $('tourNext').onclick=async()=>{if(tourIndex<tourSteps.length-1){tourIndex++;dis
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tourActive)endTour()});
 $('mobileMoreButton').onclick=()=>$('mobileMoreDialog').showModal();$('closeMobileMore').onclick=()=>$('mobileMoreDialog').close();
 $('mobileMoreDialog').querySelectorAll('a').forEach(a=>a.onclick=()=>$('mobileMoreDialog').close());
-function syncNavigation(){const current=location.hash.slice(1)||'lobby';document.querySelectorAll('[data-page]').forEach(a=>{if(a.dataset.page===current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$('mobileMoreButton').classList.toggle('active',['discipline','replay','research','learn','settings','missions'].includes(current))}
+function syncNavigation(){const current=location.hash.slice(1)||'lobby';document.querySelectorAll('[data-page]').forEach(a=>{if(a.dataset.page===current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
 window.addEventListener('hashchange',()=>{syncNavigation();if(tourActive){const target=document.querySelector(tourSteps[tourIndex].target);if(target)target.scrollIntoView({behavior:'instant',block:'start'})}});renderAcademy();renderDiscipline();syncNavigation();

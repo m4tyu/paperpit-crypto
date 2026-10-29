@@ -13,7 +13,7 @@ function buildArenaLayout(){
  const intro=arena.querySelector('.arena-primary'),gate=$('conceptGate');planner.insertBefore(intro,planner.firstChild);intro.after(gate);
  // Keep market/chart above the fold on phones without losing account or safety text.
  const context=arenaDisclosure('arenaContext',Copy.arena.contextLabel,[]);arena.append(context);
- function placeContext(){if(location.hash==='#arena'){context.querySelector('.disclosure-body').append(document.querySelector('.paper-note'));document.body.dataset.arenaLayout='true'}else{const content=$('content'),strip=document.querySelector('.player-strip');content.insertBefore(document.querySelector('.paper-note'),strip);delete document.body.dataset.arenaLayout}}
+ function placeContext(){if(location.hash==='#arena'){context.querySelector('.disclosure-body').append(document.querySelector('.paper-note'));document.body.dataset.arenaLayout='true'}else{const content=$('content'),strip=document.querySelector('.player-strip');document.querySelector('.topbar').after(document.querySelector('.paper-note'));delete document.body.dataset.arenaLayout}}
  window.addEventListener('hashchange',placeContext);placeContext();
 }
 buildArenaLayout();
