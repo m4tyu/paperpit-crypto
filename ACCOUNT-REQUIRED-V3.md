@@ -34,7 +34,7 @@ Implementation commits separate the auth, cleanup, data, header, bubble, prefere
 
 ## Verification performed
 
-- Full build: 113 passing tests plus analysis fixtures, browser-script syntax and cloud bundle build.
+- Full build: 114 passing tests plus analysis fixtures, browser-script syntax and cloud bundle build.
 - Added API tests execute the actual progress handler with synthetic sessions/storage: isolated user IDs, idempotent initialization, missing/unverified session rejection, revision conflicts and schema checks.
 - Actual cloud-commit tests cover immediate cache persistence and an offline failure/retry without duplicate EXP. Schema tests reject malformed preferences and non-default avatars. Actual header component tests cover existing selectors and stable nodes. Actual quiz-handler test confirms feedback before an unresolved save and under 100ms locally.
 - Synthetic browser server deliberately delayed writes by two seconds. Feedback and Next Lesson appeared without waiting; browser click/observation round trip was 123ms. That includes automation overhead and is not a sub-100ms browser measurement.
