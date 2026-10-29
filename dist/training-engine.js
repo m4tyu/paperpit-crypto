@@ -59,6 +59,8 @@ function validate(s){if(!s||s.version!==3||!finite(s.baseBalance)||s.baseBalance
 
 function ruleError(code){const err=Error(root.BantayCopy.errors[code]||code);err.code=code;return err}
 function level(s){return Math.min(R.progression.maxRuleLevel,Math.floor(xp(s)/R.progression.xpPerLevel))}
+function rank(s){const current=level(s);return R.progression.ranks.find(rank=>current>=rank.minimumLevel&&s.lessons.length>=rank.minimumLessons).id}
+function unrealized(t,price){return finite(t.fill)&&finite(price)&&price>0?(t.direction==='Long'?1:-1)*(price-t.fill)*t.qty-t.notional*t.cost:null}
 function levelRules(s){return R.LEVEL_RULES[level(s)]}
 function leverageCap(s){return Math.min(levelRules(s).maxLeverage,s.preferences?.maxLeverage||levelRules(s).maxLeverage)}
 function conceptsComplete(s){return s.trades.length>0||R.concepts.every(id=>(s.safetyConcepts||[]).includes(id))}
@@ -90,5 +92,5 @@ function validateSafetyState(s){
 }
 function migrate(s){validate(s);return {...s,schemaMinor:R.version,safetyConcepts:[...(s.safetyConcepts||[])],preferences:s.preferences||null,locale:s.locale||null}}
 
-const api={manualClose,manualExitPreview,manualRewards,level,levelRules,leverageCap,conceptsComplete,cooldown,liquidation,safeStop,reviewFingerprint,makeReview,assertPlan,migrate,validateSafetyState,fresh,health,balance,xp,stats,sizing,arm,advance,settle,cancel,review,timing,validate,OPEN,REGEN};if(typeof module!=='undefined'&&module.exports)module.exports=api;if(typeof window==='undefined'||typeof module==='undefined'||!module.exports)root.BantayTraining=api;
+const api={rank,unrealized,manualClose,manualExitPreview,manualRewards,level,levelRules,leverageCap,conceptsComplete,cooldown,liquidation,safeStop,reviewFingerprint,makeReview,assertPlan,migrate,validateSafetyState,fresh,health,balance,xp,stats,sizing,arm,advance,settle,cancel,review,timing,validate,OPEN,REGEN};if(typeof module!=='undefined'&&module.exports)module.exports=api;if(typeof window==='undefined'||typeof module==='undefined'||!module.exports)root.BantayTraining=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
