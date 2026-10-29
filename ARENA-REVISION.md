@@ -8,7 +8,7 @@ Suggestions come from `analysis-engine.js`: closed hourly EMA alignment, support
 
 Phase B moves the existing active mission panel to `#missions`. The same `openTrades(state.trades, E.OPEN)` selector feeds the list and bubble. The old renderer only displayed the first record; it now renders each qualifying record with actions bound to its ID. Periodic reconciliation checks each trackable record. One-open-position enforcement is unchanged. `uncertain` counts because it still requires settlement and blocks a new position.
 
-The bubble is fixed, not draggable. Its default is above the mobile bottom navigation, with a collision check that chooses an empty corner beside page controls. It temporarily suppresses its focus target under a modal and suppresses itself if no collision-free slot fits. Additional page exclusions and dimensions live in `tradingRules.config.js`. It never creates a duplicate trade list. It updates on render/mutation, cross-tab storage/cloud restore, route changes and reconciliation.
+The bubble now uses a stable viewport anchor and user-only drag/keyboard movement. It saves edge and viewport-height ratio in local browser preferences, with a Settings reset. Count/visibility still use the existing mission selector; there is no duplicate list. Scroll/focus/render collision movement has been removed. See [BUBBLE-POSITION.md](BUBBLE-POSITION.md) for the follow-up implementation and device QA checklist.
 
 ## Saved data and conflicts
 
