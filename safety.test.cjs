@@ -1,4 +1,4 @@
-const {test}=require('node:test'),assert=require('node:assert/strict'),E=require('./dist/training-engine.js'),R=require('./dist/tradingRules.config.js'),A=require('./dist/education-engine.js'),legacy=require('./legacy-fixture.cjs'),{mergeSnapshots,validateTransition}=require('./lib/cloud-record.cjs');
+const {test}=require('node:test'),assert=require('node:assert/strict'),E=require('./dist/training-engine.js'),R=require('./dist/tradingRules.config.js'),A=require('./dist/education-engine.js'),legacy=require('./trade-math-fixture.cjs'),{mergeSnapshots,validateTransition}=require('./lib/cloud-record.cjs');
 const now=Date.UTC(2026,9,29),base={asset:'BTC',direction:'Long',trigger:'market',entry:100,stop:98,target:104,risk:2,leverage:2,cost:.002,thesis:'Sundin ang planned stop at dollar risk.',quoteAt:now,expiresAt:now+3600000};
 function learner(level=0){const s=E.fresh();s.safetyConcepts=[...R.concepts];s.studyEvents=A.cards.slice(0,Math.min(level*10,18)).map((c,i)=>({id:'study'+i,card:c.id,choice:c.answer,at:now-1000,version:1}));return s}
 function plan(s,patch={},at=now){const p={...base,...patch};p.riskReview=E.makeReview(p,E.balance(s),at);return p}

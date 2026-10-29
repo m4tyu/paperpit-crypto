@@ -34,7 +34,7 @@ Implementation commits separate the auth, cleanup, data, header, bubble, prefere
 
 ## Verification performed
 
-- Full build: 114 passing tests plus analysis fixtures, browser-script syntax and cloud bundle build.
+- Full build: 115 passing tests plus analysis fixtures, browser-script syntax and cloud bundle build.
 - Added API tests execute the actual progress handler with synthetic sessions/storage: isolated user IDs, idempotent initialization, missing/unverified session rejection, revision conflicts and schema checks.
 - Actual cloud-commit tests cover immediate cache persistence and an offline failure/retry without duplicate EXP. Schema tests reject malformed preferences and non-default avatars. Actual header component tests cover existing selectors and stable nodes. Actual quiz-handler test confirms feedback before an unresolved save and under 100ms locally.
 - Synthetic browser server deliberately delayed writes by two seconds. Feedback and Next Lesson appeared without waiting; browser click/observation round trip was 123ms. That includes automation overhead and is not a sub-100ms browser measurement.
@@ -48,7 +48,7 @@ Implementation commits separate the auth, cleanup, data, header, bubble, prefere
 - Actual Neon email delivery, signup verification, password-reset completion, expired real sessions and two physical devices require the user's own account interaction. Automated tests use synthetic accounts; they do not prove live email delivery. Never share passwords or codes with the agent.
 - No physical iOS Safari/Android Chrome devices were available. Check 360px, landscape, browser bar expansion, open keyboard, safe areas, scroll, drag, touch targets and reduced motion on those devices.
 - Database access is through the authenticated server endpoint with a session-derived user filter. Separate database RLS policies were not added. The database credential remains server-only.
-- Server validation checks schema, revision, locked trade fields, risk policy and accounting math. Market candles/quote provenance and lesson responses still originate from the simulation client; this is not a secure real-money execution engine.
+- Server validation checks schema, revision, locked trade fields, risk policy and accounting math. Newly submitted unversioned trades are always rejected. Market candles/quote provenance and lesson responses still originate from the simulation client; this is not a secure real-money execution engine.
 - Account deletion is deferred because a coordinated auth-plus-training-data deletion flow does not exist. No partially destructive deletion button is provided.
 - Initial sign-in needs the provider and cloud profile to be reachable. A previously restored session can queue updates through a temporary outage. On a confirmed 401, the auth gate returns while preserving the account cache and current route.
 - Final live checklist: signup → verification → introduction → optional walkthrough; login/logout/refresh; wrong password; offline retry; expiry/login return; two accounts on one browser; two browsers syncing trades/preferences; each Settings card, Back and browser Back; optional research; bubble tap/drag/refresh; trading SL/leverage/risk/liquidation/cooldown locks; 18 lessons; both languages and themes; mobile browsers.

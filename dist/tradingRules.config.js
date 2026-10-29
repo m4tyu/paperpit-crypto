@@ -2,7 +2,7 @@
 'use strict';
 const rules={
  account:{schemaVersion:1,cachePrefix:'bantay-account:',defaultAvatarId:'default',syncRetryMs:10000,syncDebounceMs:250,requestTimeoutMs:20000,sessionCheckMs:60000,passwordMinimum:12,displayNameMaximum:60,singleAccordion:true,syncErrorDot:true},
- version:1,legacyCutoverAt:1793205713556,storageKey:'bantay-academy-v3',uxStorageKey:'bantay-ux-v1',
+ version:1,storageKey:'bantay-academy-v3',uxStorageKey:'bantay-ux-v1',
  LEVEL_RULES:{0:{maxLeverage:3,orders:['market'],cooldownMinutes:5,research:false,funding:false},1:{maxLeverage:5,orders:['market','limit'],cooldownMinutes:0,research:false,funding:false},2:{maxLeverage:5,orders:['market','limit'],cooldownMinutes:0,research:true,funding:false},3:{maxLeverage:10,orders:['market','limit','breakout'],cooldownMinutes:0,research:true,funding:true}},
  wallet:{initialBalance:200},
  arenaUI:{bubble:{enabled:true,hiddenPages:['missions'],diameterPx:56,minimumTapPx:44,gapPx:12,mobileNavPx:76,headerReservePx:76,dragThresholdPx:8,dragScale:1.04,keyboardStepPx:20,snapDurationMs:160}},

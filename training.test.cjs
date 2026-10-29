@@ -1,4 +1,4 @@
-const legacyArm=require('./legacy-fixture.cjs');
+const legacyArm=require('./trade-math-fixture.cjs');
 const {test}=require('node:test'),assert=require('node:assert/strict'),E=require('./dist/training-engine.js');
 const now=Date.UTC(2026,9,27,0,0),base={asset:'BTC',direction:'Long',entry:100,stop:98,target:104,risk:2,leverage:2,cost:.002,capital:200,thesis:'Wait for the limit touch and respect the original stop.',trigger:'limit',expiresAt:now+4*3600000};
 const bar=(t,o,h,l,c)=>({t:now/1000+t,o,h,l,c});

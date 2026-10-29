@@ -1,8 +1,8 @@
-const legacyArm=require('./legacy-fixture.cjs');
+const legacyArm=require('./trade-math-fixture.cjs');
 const{test}=require('node:test'),assert=require('node:assert/strict'),E=require('./dist/training-engine.js'),{validateTransition,mergeSnapshots}=require('./lib/cloud-record.cjs');
 const now=Date.UTC(2026,9,27),p={asset:'BTC',direction:'Long',entry:100,stop:98,target:104,risk:2,leverage:2,cost:.002,capital:200,thesis:'Keep the original risk plan unchanged.',trigger:'limit',expiresAt:now+3600000};
 function armed(){const s=E.fresh();legacyArm(s,p,now,'cloud-test');return s}
-test('initial snapshot and exact repeat are accepted',()=>{const s=armed();assert.equal(validateTransition(null,s),s);assert.equal(validateTransition(s,structuredClone(s)).trades.length,1)});
+test('initial snapshot and exact repeat are accepted',()=>{const s=E.fresh();assert.equal(validateTransition(null,s),s);assert.equal(validateTransition(s,structuredClone(s)).trades.length,0)});
 test('cloud never accepts deletion of saved trades',()=>{const s=armed(),n=structuredClone(s);n.trades=[];assert.throws(()=>validateTransition(s,n),/cannot be deleted/)});
 test('locked levels, thesis and costs cannot change',()=>{for(const field of['entry','thesis','cost']){const s=armed(),n=structuredClone(s);n.trades[0][field]=field==='thesis'?'A rewritten trading thesis':n.trades[0][field]*1.01;assert.throws(()=>validateTransition(s,n),/Locked/)}});
 test('stale snapshot cannot remove learning achievements',()=>{const s=E.fresh();s.lessons=['risk'];assert.throws(()=>validateTransition(s,E.fresh()),/progress cannot be removed/)});
@@ -15,3 +15,5 @@ test('origin guard rejects cross-site requests',()=>{const{sameOrigin}=require('
 test('database JSON field ordering does not create a false conflict',()=>{const a=armed(),b=structuredClone(a);b.trades[0].events=b.trades[0].events.map(e=>({label:e.label,at:e.at}));assert.doesNotThrow(()=>validateTransition(a,b));assert.equal(mergeSnapshots(a,b).trades.length,1)});
 
 test('cloud locks immediate entry reference and quote metadata',()=>{const s=E.fresh();legacyArm(s,{asset:'BTC',direction:'Long',entry:100,stop:98,target:104,risk:2,leverage:2,cost:.002,thesis:'Immediate paper market reference entry.',trigger:'market',quoteAt:now,expiresAt:now+3600000},now,'market');const n=structuredClone(s);n.trades[0].quoteAt=now-1;assert.throws(()=>validateTransition(s,n),/Locked/);const b=structuredClone(s);b.trades[0].fill=99;assert.throws(()=>validateTransition(s,b),/Invalid immediate/);assert.equal(mergeSnapshots(E.fresh(),s).trades[0].trigger,'market')});
+
+test('new cloud trades cannot bypass safety validation by omitting the rules version',()=>{const s=armed();assert.throws(()=>validateTransition(E.fresh(),s),error=>error.message===globalThis.BantayCopy.errors.update)});

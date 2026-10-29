@@ -1,4 +1,4 @@
-const legacyArm=require('./legacy-fixture.cjs');
+const legacyArm=require('./trade-math-fixture.cjs');
 const {test}=require('node:test'),assert=require('node:assert/strict'),Study=require('./dist/education-engine.js'),E=require('./dist/training-engine.js'),{validateTransition,mergeSnapshots}=require('./lib/cloud-record.cjs');
 const now=Date.UTC(2026,9,27,8),card=Study.cards[0],correct=(id,at=now)=>({id,card:card.id,choice:card.answer,at});
 test('curriculum has six units and 18 complete, distinct knowledge checks',()=>{assert.equal(Study.units.length,6);assert.equal(Study.cards.length,18);assert.equal(new Set(Study.cards.map(c=>c.id)).size,18);for(const u of Study.units)assert.equal(Study.cards.filter(c=>c.unit===u.id).length,3);for(const c of Study.cards){assert(c.options[c.answer]);assert(c.explanation.length>20)}});
