@@ -1,6 +1,6 @@
-# Bantay visual refinement
+# PaperPit visual refinement
 
-The interface keeps Bantay's navy, warm gold, mint and geometric academy mark. Typography remains Manrope with DM Sans. Refined spacing, restrained surfaces, hairlines, stable numeric displays and clearer actions distinguish the workspace without adding a new theme or changing navigation.
+The interface keeps PaperPit's navy, warm gold, mint and geometric academy mark. Typography remains Manrope with DM Sans. Refined spacing, restrained surfaces, hairlines, stable numeric displays and clearer actions distinguish the workspace without adding a new theme or changing navigation.
 
 ## Files
 

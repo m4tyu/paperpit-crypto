@@ -257,3 +257,6 @@ body[data-page=lobby] .ground-overview>.ground-health { display: flex; grid-colu
 .ground-overview>.ground-stat:last-child { grid-column: 1/-1; grid-template-columns: 1fr 1fr; }
 .ground-overview>.ground-stat:last-child strong { text-align: right; font-size: 18px; }
 
+
+/* Shared PaperPit identity: text adapts to the active theme. */
+.brand-mark{display:block;flex:none;object-fit:contain;max-width:100%}.brand-logo{display:inline-flex;align-items:center;gap:12px;color:var(--text);line-height:1.2}.brand-logo b{font-size:26px;font-weight:800;letter-spacing:-1px}.brand-pit{color:#2DD4BF}.brand-logo small{display:block;margin-top:5px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}.sidebar>.logo .brand-logo{gap:8px}.sidebar>.logo .brand-logo b{font-size:23px}.sidebar>.logo .brand-mark{width:40px;height:40px}footer .brand-mark{width:28px;height:28px}footer .brand-logo b{font-size:15px}footer .brand-logo small{font-size:8px;letter-spacing:1px}footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px}footer>small{font-size:11px}.brand-version{display:none}body[data-page=settings] .brand-version{display:block}.auth-card>.brand-mark{animation:brand-appear .4s ease-out}@keyframes brand-appear{from{opacity:.4}to{opacity:1}}@media(prefers-reduced-motion:reduce){.auth-card>.brand-mark{animation:none}}

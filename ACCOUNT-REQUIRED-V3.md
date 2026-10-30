@@ -1,4 +1,4 @@
-# Bantay Academy: account-required v3
+# PaperPit Academy: account-required v3
 
 This release implements the owner's v3 specification. Authentication precedes training. Neon Auth remains the provider; there are no new paid services.
 
