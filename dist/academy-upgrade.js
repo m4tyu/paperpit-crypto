@@ -1,5 +1,5 @@
 const Academy=BantayAcademy;
-let studyQueue=[],studyPosition=0,studyAnswered=false,studySaving=false;
+let studyQueue=[],studyPosition=0,studyAnswered=false,studySaving=false,studyRetry=false;
 function studyStatus(){return Academy.progress(state.studyEvents||[])}
 function renderAcademy(){
  const p=studyStatus();$('studyStats').innerHTML=[[globalThis.BantayCopy.raw('t_93bcb7ea8040'),`${p.completed.length} / ${Academy.cards.length}`],[globalThis.BantayCopy.raw('t_b586d375d8ce'),p.due.length],[globalThis.BantayCopy.raw('t_7f21ffcb3630'),p.studyDays],[globalThis.BantayCopy.raw('t_36c5aa5f4dd7'),p.xp]].map(([label,value])=>globalThis.BantayCopy.format('t_620ff78476bc',label,value)).join('');
@@ -11,7 +11,7 @@ function renderAcademy(){
 }
 function startStudy(ids){if(!ids.length)return;studyQueue=[...ids];studyPosition=0;showStudyRound();if(!$('studyDialog').open)$('studyDialog').showModal()}
 function showStudyRound(){
- studyAnswered=false;const c=Academy.cards.find(c=>c.id===studyQueue[studyPosition]);$('studyNext').hidden=true;$('studyFeedback').textContent='';
+ studyAnswered=false;studyRetry=false;const c=Academy.cards.find(c=>c.id===studyQueue[studyPosition]);$('studyNext').hidden=true;$('studyFeedback').textContent='';
  if(!c){$('studyTitle').textContent=globalThis.BantayCopy.raw('t_569c1792902d');$('studyRoundLabel').textContent=globalThis.BantayCopy.raw('t_f7345a6404be');$('studyRound').innerHTML=globalThis.BantayCopy.raw('t_bdf5d59d2e9d');$('studyToDiscipline').onclick=()=>$('studyDialog').close();return}
  $('studyRoundLabel').textContent=`${BantayCopy.v3.lesson} ${Academy.cards.findIndex(x=>x.id===c.id)+1} ${BantayCopy.v3.of} ${Academy.cards.length}`;$('studyTitle').textContent=c.title;
  const order=c.options.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
@@ -24,10 +24,10 @@ async function answerStudy(card,choice){
  const buttons=[...$('studyRound').querySelectorAll('[data-choice]')];buttons.forEach(b=>{b.disabled=true;b.setAttribute('aria-pressed',String(Number(b.dataset.choice)===choice));b.classList.toggle('correct',Number(b.dataset.choice)===card.answer);b.classList.toggle('incorrect',!correct&&Number(b.dataset.choice)===choice)});
  $('studyFeedback').className=correct?BantayCopy.raw('t_16c62e6f1595'):BantayCopy.raw('t_edc7d0430b1e');
  $('studyFeedback').textContent=(correct?(before?BantayCopy.raw('t_c1a6f191c336'):BantayCopy.raw('t_33dd884fb39e')):BantayCopy.raw('t_23f05150cb90')+card.options[card.answer]+'. ')+card.explanation;
- try{await mutate(s=>{s.studyEvents=Academy.mergeEvents(s.studyEvents||[],[event])});studyAnswered=true;if(!correct&&studyQueue.filter(id=>id===card.id).length<2)studyQueue.push(card.id);const index=Academy.cards.findIndex(x=>x.id===card.id),last=index===Academy.cards.length-1;$('studyNext').textContent=correct?(last?BantayCopy.v3.lastLesson:BantayCopy.v3.nextLesson):BantayCopy.ui.next;$('studyNext').hidden=false;
+ try{await mutate(s=>{s.studyEvents=Academy.mergeEvents(s.studyEvents||[],[event])});studyAnswered=true;studyRetry=!correct;if(!correct&&studyQueue.filter(id=>id===card.id).length<2)studyQueue.push(card.id);const index=Academy.cards.findIndex(x=>x.id===card.id),last=index===Academy.cards.length-1;$('studyNext').textContent=correct?(last?BantayCopy.v3.lastLesson:BantayCopy.v3.nextLesson):BantayCopy.v3.retryLesson;$('studyNext').hidden=false;
  }catch(error){$('studyFeedback').textContent+=' '+BantayCopy.v3.saveFailure;buttons.forEach(b=>b.disabled=false)}finally{studySaving=false}
 }
-$('studyNext').onclick=()=>{if(studySaving)return;const id=studyQueue[studyPosition],index=Academy.cards.findIndex(c=>c.id===id);if(!studyStatus().completed.includes(id)){showStudyRound();return}if(index===Academy.cards.length-1){$('studyDialog').close();location.hash='lobby';return}studyQueue=[Academy.cards[index+1].id];studyPosition=0;showStudyRound()};
+$('studyNext').onclick=()=>{if(studySaving)return;const id=studyQueue[studyPosition],index=Academy.cards.findIndex(c=>c.id===id);if(studyRetry||!studyStatus().completed.includes(id)){showStudyRound();$('studyMaterial').hidden=false;$('revealStudy').disabled=true;$('studyRound').querySelector('[data-choice]')?.focus();return}if(index===Academy.cards.length-1){$('studyDialog').close();location.hash='lobby';return}studyQueue=[Academy.cards[index+1].id];studyPosition=0;showStudyRound()};
 $('closeStudy').onclick=()=>{if(!studySaving)$('studyDialog').close()};$('studyDialog').addEventListener('cancel',e=>{if(studySaving)e.preventDefault()});
 $('continueStudy').onclick=()=>{const p=studyStatus(),newCards=Academy.cards.filter(c=>!p.completed.includes(c.id)).map(c=>c.id);startStudy((newCards.length?newCards:Academy.cards.map(c=>c.id)).slice(0,BantayRules.study.sessionCards))};
 $('reviewStudy').onclick=()=>{const p=studyStatus(),learned=Academy.cards.filter(c=>p.completed.includes(c.id)).map(c=>c.id),pool=p.due.length?p.due:learned.length?learned:Academy.cards.map(c=>c.id);startStudy(pool.slice(0,BantayRules.study.practiceCards))};
