@@ -11,4 +11,12 @@ node_modules/
 archive-v02/
 
 dist/cloud.bundle.js
+.qa/
+dist/brand/
+dist/favicon.svg
+dist/app-icon-*.png
+dist/apple-touch-icon.png
+dist/maskable-icon-*.png
+dist/og-paperpit.png
+paperpit-v4-*.png
 .cloud-*.local.json
