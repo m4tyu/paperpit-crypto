@@ -4,6 +4,8 @@ const rules={
  account:{schemaVersion:1,cachePrefix:'bantay-account:',defaultAvatarId:'default',syncRetryMs:10000,syncDebounceMs:250,requestTimeoutMs:20000,sessionCheckMs:60000,passwordMinimum:12,displayNameMaximum:60,singleAccordion:true,syncErrorDot:true},
  version:1,storageKey:'bantay-academy-v3',uxStorageKey:'bantay-ux-v1',
  LEVEL_RULES:{0:{maxLeverage:3,orders:['market'],cooldownMinutes:5,research:false,funding:false},1:{maxLeverage:5,orders:['market','limit'],cooldownMinutes:0,research:false,funding:false},2:{maxLeverage:5,orders:['market','limit'],cooldownMinutes:0,research:true,funding:false},3:{maxLeverage:10,orders:['market','limit','breakout'],cooldownMinutes:0,research:true,funding:true}},
+ homeUI:{watchlist:['BTC','ETH','SOL'],changeHours:24,candleHours:1,sparkline:{width:240,height:44,padding:4},chart:{height:260,minimumWidth:280,minimumLabelPx:11,labelDecimals:2,maxTicks:3,labelGapPx:14,exportWidth:1680,exportHeaderPx:100,exportFooterPx:80},majorItems:5},
+ introduction:{screens:4,swipeThresholdPx:48,example:{margin:100,leverage:3,movePercent:10}},
  wallet:{initialBalance:200},
  arenaUI:{bubble:{enabled:true,hiddenPages:['missions'],diameterPx:56,minimumTapPx:44,gapPx:12,mobileNavPx:76,headerReservePx:76,dragThresholdPx:8,dragScale:1.04,keyboardStepPx:20,snapDurationMs:160}},
  progression:{xpPerLevel:100,maxRuleLevel:3,conceptReward:0,cosmeticXp:{moon:0,leaf:30,star:100},ranks:[{id:'strategist',minimumLevel:10,minimumLessons:5},{id:'scout',minimumLevel:5,minimumLessons:3},{id:'rookie',minimumLevel:0,minimumLessons:0}]},
