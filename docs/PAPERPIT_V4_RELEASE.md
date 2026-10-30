@@ -1,5 +1,9 @@
 # PaperPit v4.1 release and QA
 
+## Follow-up: empty Home Learn more
+
+Fixed the first-load mounting regression: Home looked only for `#transparentRules`, but the original rules article still lived without that ID inside the preserved Settings grid. Home now finds that existing article on first build, assigns its stable ID and reuses it on later rebuilds. No rules, trading state or policy changed. A regression test checks first-load discovery and identity reuse. Full build: 128 tests pass. Browser checks confirm all nine rules appear after expansion, refresh and a language change, with no overflow at 360px.
+
 ## Implementation by phase
 
 0. Brand: exact task SVGs in `src/assets/brand`; reusable DOM BrandMark/BrandLogo/footer in `dist/brand-ui.js`; auth uses those components; metadata/manifest/package and bilingual visible copy renamed. `scripts/brand-assets.cjs` uses @resvg/resvg-js to generate favicon SVG, PNG 192/512, Apple 180, square maskable 512 and OG 1200×630 during build. Manual: open logged-out auth in light/dark, check title/favicon and Settings footer/version. No simplified favicon or ICO was needed; exact supplied icon is retained. PWA install must still be checked on devices.
