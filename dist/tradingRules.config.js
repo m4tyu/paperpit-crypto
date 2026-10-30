@@ -1,6 +1,7 @@
 (function(root){
 'use strict';
 const rules={
+ authUI:{otpDigits:6,resendCooldownMs:60000,timerTickMs:1000},
  account:{schemaVersion:1,cachePrefix:'bantay-account:',defaultAvatarId:'default',syncRetryMs:10000,syncDebounceMs:250,requestTimeoutMs:20000,sessionCheckMs:60000,passwordMinimum:12,displayNameMaximum:60,singleAccordion:true,syncErrorDot:true},
  version:1,storageKey:'bantay-academy-v3',uxStorageKey:'bantay-ux-v1',
  LEVEL_RULES:{0:{maxLeverage:3,orders:['market'],cooldownMinutes:5,research:false,funding:false},1:{maxLeverage:5,orders:['market','limit'],cooldownMinutes:0,research:false,funding:false},2:{maxLeverage:5,orders:['market','limit'],cooldownMinutes:0,research:true,funding:false},3:{maxLeverage:10,orders:['market','limit','breakout'],cooldownMinutes:0,research:true,funding:true}},
