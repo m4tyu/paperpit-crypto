@@ -11,15 +11,15 @@ The existing Neon integration and account data format are retained. Trading rule
 - Proxy cookies are host-only, retaining upstream expiry, Secure, HttpOnly and SameSite attributes. Progress writes still require a real verified server session and use the existing account ID and revision checks.
 - Google and GitHub buttons use Neon social sign-in and a fixed same-origin callback. No client secret belongs in browser code.
 
-## Deployment configuration still required
+## Deployment configuration
 
-In Neon Auth, retain `https://bantay-crypto.vercel.app` and add `https://paperpit.vercel.app` to trusted domains. Do not disable origin validation.
+Neon Auth now trusts both `https://bantay-crypto.vercel.app` and `https://paperpit.vercel.app`. Origin validation remains enabled.
 
 Enable the desired social providers in Neon. GitHub requires an OAuth application client ID/secret; production Google OAuth should use the owner's credentials. Register the callback shown by Neon (the Neon Auth base URL followed by `/callback/github` or `/callback/google`), not the PaperPit landing route. Store provider secrets only in the provider dashboard. The app return route is `/api/auth/callback` on the chosen trusted PaperPit origin.
 
 Provider configuration and a real-account production login must be verified separately. Local mocked OAuth success does not prove the external provider is configured.
 
-Production authorization-init probes after deployment: Google on the original domain returns 200 and a Neon OAuth initialization URL; GitHub returns `PROVIDER_NOT_SUPPORTED`. Both on the new PaperPit domain return `INVALID_CALLBACKURL`, confirming that Neon trusted-domain configuration is still required. These checks do not create accounts or complete provider login.
+Production authorization-init probes: Google returns 200 and a Neon OAuth initialization URL on both app domains. The new domain's initial `INVALID_CALLBACKURL` error was resolved by trusting its exact origin. GitHub returns `PROVIDER_NOT_SUPPORTED` until its credentials are configured. These checks do not create accounts or complete provider login.
 
 ## Validation
 
@@ -37,3 +37,7 @@ Manual release checks:
 6. Simulate a temporary profile failure; Retry should restore without resubmitting credentials.
 
 References: https://neon.com/docs/auth/guides/setup-oauth and https://neon.com/docs/auth/guides/configure-domains
+
+## Dashboard configuration follow-up (2026-10-30 PHT)
+
+The existing Neon account was verified and linked to VercelMarketplace. This identity verification does not require Gmail inbox access. Added the exact new PaperPit domain while retaining the original. Found Verify at Sign-up disabled despite the app requiring verified users; enabled it with the Verification code method and confirmed the setting persisted after reload. Google remains on the existing shared keys. No OAuth client secret was created, read or stored in the repository. GitHub requires an owner-created OAuth app; callback: https://ep-damp-star-a1yy7cri.neonauth.ap-southeast-1.aws.neon.tech/neondb/auth/callback/github. Enter its Client ID and Client Secret directly in Neon Auth settings, never chat.

@@ -8,6 +8,6 @@ The current account-required application, navigation, cloud model and verificati
 
 Run `npm run build` for regression checks and the browser bundle.
 
-PaperPit address: https://paperpit.vercel.app/ (same Vercel project; the original https://bantay-crypto.vercel.app/ remains available). Each origin has its own sign-in cookie. Neon must trust both origins before authentication on the new address can be considered ready.
+PaperPit address: https://paperpit.vercel.app/ (same Vercel project; the original https://bantay-crypto.vercel.app/ remains available). Each origin has its own sign-in cookie. Both origins are now trusted by Neon. Google sign-in initialization works on the new address; GitHub still needs its own OAuth application credentials.
 
 See [auth recovery and provider setup](docs/AUTH-RECOVERY.md) for the login changes, verification flow and remaining provider configuration.
