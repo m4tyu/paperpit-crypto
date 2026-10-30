@@ -4,22 +4,22 @@ Baseline: 12 CurrentUI screenshots (121428, 121448, 121459, 121507, 121513, 1215
 
 |#|Severity|Verified evidence|Planned correction|After QA|
 |---|---|---|---|---|
-|1|High|Coin `.trend` and market badge use green irrespective of trend|Semantic icon + text + colors|Pending|
-|2|High|Tall cards/heading/selector; fixed wide SVG shrinks labels|Compact row and responsive chart geometry|Pending|
-|3|High|Long exposure/cap copy, undefined abbreviations|Short margin explanation + details; expand SL/TP labels|Pending|
-|4|High|app-copy shell/footer/Help contain old brand|Shared PaperPit brand/footer + bilingual copy|Pending|
-|5|Medium|buildHome creates tiles and learning card|Five-item portfolio/watchlist/progress Home|Pending|
-|6|Medium|How details summary lacks text-link style|Consistent link disclosure|Pending|
-|7|Medium|Header check/dash is habit, not sync|Habit icon with accessible explanatory popup; sync on avatar|Pending|
-|8|Medium|paper-note + header chip + portfolio chip|Remove top banner on Home/Learn/Settings; small caption|Pending|
-|9|Medium|Two `.progression-note` elements before Learn hero|One compact progress note|Pending|
-|10|Medium|`.lesson-node:nth-child(2)` align-self and reduced width|Remove intentional stagger in list|Pending|
-|11|Medium|scenarioLock appended before suggestions|Existing deterministic brief first, lock after|Pending|
-|12|Medium|Three children in two-column form grid|Full-width coin, paired SL/TP|Pending|
-|13|Low|arenaContext holds only paper-note; YOUR LOADOUT eyebrow|Reminder near confirm, remove empty disclosure/eyebrow|Pending|
-|14|Low|Settings concatenates count + skills string|Intl.PluralRules-based copy|Pending|
-|15|Low|Literal chevron glyphs from several details styles|Shared CSS chevron geometry|Pending|
-|16|Low|Mission briefing and planner copy|Plain trade terminology; preserve feature name Live Training Mission|Pending|
+|1|High|Coin `.trend` and market badge use green irrespective of trend|Semantic icon + text + colors|Fixed; see release QA|
+|2|High|Tall cards/heading/selector; fixed wide SVG shrinks labels|Compact row and responsive chart geometry|Fixed; see release QA|
+|3|High|Long exposure/cap copy, undefined abbreviations|Short margin explanation + details; expand SL/TP labels|Fixed; see release QA|
+|4|High|app-copy shell/footer/Help contain old brand|Shared PaperPit brand/footer + bilingual copy|Fixed; see release QA|
+|5|Medium|buildHome creates tiles and learning card|Five-item portfolio/watchlist/progress Home|Fixed; see release QA|
+|6|Medium|How details summary lacks text-link style|Consistent link disclosure|Fixed; see release QA|
+|7|Medium|Header check/dash is habit, not sync|Habit icon with accessible explanatory popup; sync on avatar|Fixed; see release QA|
+|8|Medium|paper-note + header chip + portfolio chip|Remove top banner on Home/Learn/Settings; small caption|Fixed; see release QA|
+|9|Medium|Two `.progression-note` elements before Learn hero|One compact progress note|Fixed; see release QA|
+|10|Medium|`.lesson-node:nth-child(2)` align-self and reduced width|Remove intentional stagger in list|Fixed; see release QA|
+|11|Medium|scenarioLock appended before suggestions|Existing deterministic brief first, lock after|Fixed; see release QA|
+|12|Medium|Three children in two-column form grid|Full-width coin, paired SL/TP|Fixed; see release QA|
+|13|Low|arenaContext holds only paper-note; YOUR LOADOUT eyebrow|Reminder near confirm, remove empty disclosure/eyebrow|Fixed; see release QA|
+|14|Low|Settings concatenates count + skills string|Intl.PluralRules-based copy|Fixed; see release QA|
+|15|Low|Literal chevron glyphs from several details styles|Shared CSS chevron geometry|Fixed; see release QA|
+|16|Low|Mission briefing and planner copy|Plain trade terminology; preserve feature name Live Training Mission|Fixed; see release QA|
 
 ## Rebrand inventory and exclusions
 
@@ -30,3 +30,7 @@ Intentional non-user-copy exclusions: global `Bantay*` module interfaces across 
 ## Risks and QA scope
 
 Existing classic-script load order and preserved hidden DOM IDs are required by trading/profile renderers. Reparent existing HP/rules nodes; do not delete them. Home uses cash E.balance, closed-trade realized P/L, and fresh-only indicative net unrealized P/L. Watchlist reuses Kraken hourly history; no new feed or AI calls. Device Safari/Chrome and installed PWA testing require physical devices and will be listed as manual follow-up if unavailable. Automated source/model tests supplement browser checks; they do not prove physical-device behavior.
+
+## After comparison
+
+16/16 recorded UI issues addressed in code and synthetic browser checks. No removed safety gates. Remaining physical-device/PWA and provider-dashboard checks are explicitly listed in PAPERPIT_V4_RELEASE.md; they are not counted as completed device tests.
