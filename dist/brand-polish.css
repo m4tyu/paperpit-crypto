@@ -250,4 +250,10 @@ html[data-theme=light] .auth-card>.eyebrow { color: var(--gold); }
 @media(prefers-reduced-motion:reduce) {
   button,.button,input,select,textarea,summary,.settings-chevron { transition: none; }
 }
+.ground-overview { grid-template-columns: repeat(2,minmax(0,1fr)); }
+body[data-page=lobby] .ground-overview>.ground-health { display: flex; grid-column: 1/-1; width: 100%; min-width: 0; margin: 0; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+.ground-overview>.ground-health>.player-name { display: none; }
+.ground-overview>.ground-health .health-block { width: 100%; min-width: 0; flex: 1; }
+.ground-overview>.ground-stat:last-child { grid-column: 1/-1; grid-template-columns: 1fr 1fr; }
+.ground-overview>.ground-stat:last-child strong { text-align: right; font-size: 18px; }
 
