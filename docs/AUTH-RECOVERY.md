@@ -19,9 +19,11 @@ Enable the desired social providers in Neon. GitHub requires an OAuth applicatio
 
 Provider configuration and a real-account production login must be verified separately. Local mocked OAuth success does not prove the external provider is configured.
 
+Production authorization-init probes after deployment: Google on the original domain returns 200 and a Neon OAuth initialization URL; GitHub returns `PROVIDER_NOT_SUPPORTED`. Both on the new PaperPit domain return `INVALID_CALLBACKURL`, confirming that Neon trusted-domain configuration is still required. These checks do not create accounts or complete provider login.
+
 ## Validation
 
-`npm run build`: 139 passing regression tests, including retained signup email, fresh verified sessions, null session behavior, invalid OTP, resend suppression, duplicate submission, session shapes, provider allowlist, callback origin and cookie security flags.
+`npm run build`: 140 passing regression tests, including retained signup email, fresh verified sessions, null session behavior, invalid OTP, resend suppression, duplicate submission, session shapes, provider allowlist, callback origin and cookie security flags.
 
 Browser protocol fixture (synthetic accounts, no email or real OAuth): signup, incorrect code, correct code, refresh persistence, existing password login, missing session, profile failure followed by Retry, Google and GitHub navigation all exercised successfully. Desktop verification layout inspected. Automated viewport override did not change the measured viewport; a 360px real-browser check remains required rather than claiming an unmeasured mobile pass.
 
