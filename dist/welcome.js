@@ -1,5 +1,17 @@
 // Account-owned introduction. Escape never changes the opt-out preference.
 window.BantayWelcome={
+ launch(host,start){
+  const c=BantayCopy.startup,card=newElement('section','pp-welcome');card.setAttribute('aria-labelledby','getStartedTitle');
+  const top=newElement('div','pp-welcome-top'),language=document.createElement('select');language.setAttribute('aria-label',BantayCopy.v3.language);
+  for(const id of ['en','fil']){const option=newElement('option','',BantayCopy.languageNames[id]);option.value=id;option.selected=BantayCopy.language===id;language.append(option)}
+  language.onchange=()=>{BantayCopy.setLanguage(language.value);window.BantayApp?.localize();host.replaceChildren();this.launch(host,start)};
+  top.append(PaperPitBrand.logo(),language);card.append(top,newElement('p','pp-kicker',c.eyebrow));
+  const heading=newElement('h1','',c.title);heading.id='getStartedTitle';card.append(heading,newElement('p','pp-welcome-description',c.description));
+  const path=newElement('div','pp-welcome-path');for(const[key,symbol]of [['funds','◈'],['plan','◇'],['learn','✦']]){const item=newElement('div','pp-welcome-feature'),icon=newElement('span','pp-welcome-icon',symbol);icon.setAttribute('aria-hidden','true');const words=newElement('div');words.append(newElement('strong','',c[key]),newElement('p','',c[key+'Text']));item.append(icon,words);path.append(item)}card.append(path);
+  const begin=newElement('button','primary pp-start',c.start);begin.id='getStarted';begin.type='button';begin.onclick=start;card.append(begin,newElement('p','pp-welcome-note',c.note));
+  const more=newElement('details','pp-welcome-more'),summary=newElement('summary','',c.more);more.append(summary);
+  for(let i=0;i<Rules.introduction.screens;i++){const section=newElement('section');section.append(newElement('h2','',BantayCopy.v4.introTitles[i]));for(const line of BantayCopy.v4.introText[i])section.append(newElement('p','',line));if(i===2){const x=Rules.introduction.example;section.append(newElement('p','',BantayCopy.v4.example(x.margin,x.leverage,x.movePercent)),newElement('small','',BantayCopy.v4.exampleEnd))}more.append(section)}card.append(more);host.append(card);
+ },
  afterLogin(){if(!state.accountPrefs?.hideIntroduction?.value)this.open()},
  open(){if(!window.BantayCloud?.connected)return;let dialog=document.getElementById('welcomeDialog');if(!dialog){dialog=document.createElement('dialog');dialog.id='welcomeDialog';document.body.append(dialog)}
  const t=BantayCopy.v4,v=BantayCopy.v3,cfg=Rules.introduction,initial=!!state.accountPrefs?.hideIntroduction?.value;let index=0,checked=initial,startX=null,returnFocus=document.activeElement;

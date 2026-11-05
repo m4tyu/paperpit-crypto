@@ -1638,6 +1638,14 @@ englishContent.authUI={"verifyTitle": "Verify your email", "sentTo": "Enter the 
 englishContent.authUI.digit=(n,total)=>`Code digit ${n} of ${total}`;
 englishContent.authUI.resendIn=seconds=>`Resend in ${seconds}s`;
 englishContent.authUI.social=provider=>`Continue with ${provider==='google'?'Google':'GitHub'}`;
+
+filipinoContent.startup={loading:'Inihahanda ang PaperPit…',eyebrow:'ANG PRACTICE GROUND MO',title:'Matutong mag-trade. Isang desisyon muna.',description:'Unawain ang chart, gumawa ng plano, at matuto sa bawat paper trade.',start:'Magsimula',more:'Kilalanin ang PaperPit',funds:'Simulated funds',fundsText:'Practice gamit ang paper money.',plan:'Planuhin ang risk',planText:'Alamin ang entry, Stop Loss at Take Profit.',learn:'Matuto sa bawat trade',learnText:'Lessons, EXP at journal para sa mas maayos na proseso.',note:'Paper trading lang. Walang real order. Walang garantisadong panalo.'};
+englishContent.startup={loading:'Getting PaperPit ready…',eyebrow:'YOUR PRACTICE GROUND',title:'Learn to trade. One decision at a time.',description:'Understand the chart, build a plan, and learn from every paper trade.',start:'Get started',more:'Explore PaperPit',funds:'Simulated funds',fundsText:'Practice with paper money.',plan:'Plan your risk',planText:'Understand entry, Stop Loss and Take Profit.',learn:'Learn with every trade',learnText:'Lessons, EXP and a journal to build your process.',note:'Paper trading only. No real orders. No win is guaranteed.'};
+filipinoContent.marketUI={unavailable:'Hindi makuha ang market data ngayon. Subukan ulit pagkalipas ng ilang sandali.'};
+englishContent.marketUI={unavailable:'Market data is unavailable right now. Try again in a moment.'};
+addLanguagePairs(filipinoContent.startup,englishContent.startup);
+addLanguagePairs(filipinoContent.marketUI,englishContent.marketUI);
+
 addLanguagePairs(filipinoContent.authUI,englishContent.authUI);
 addLanguagePairs(filipinoContent.v3,englishContent.v3);
 const filipinoUserText=copy.userText;

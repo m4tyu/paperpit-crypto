@@ -1,11 +1,12 @@
 // Paper market execution and the free, data-grounded visual tutor.
 let marketQuote=null,pendingMarket=null,marketPreparing=false,chartTopic='trend',chartGeometry=null;
 async function fetchQuote(asset){
- const started=Date.now(),r=await fetch(`https://api.kraken.com/0/public/Ticker?pair=${coins[asset].pair}`,{cache:'no-store',signal:AbortSignal.timeout(BantayRules.execution.fetchTimeoutMs)});
+ const started=Date.now(),r=await fetch(`/api/market?kind=quote&asset=${encodeURIComponent(asset)}`,{cache:'no-store',signal:AbortSignal.timeout(BantayRules.execution.fetchTimeoutMs)});
  if(!r.ok)throw Error(globalThis.BantayCopy.raw('t_f14a2f666f01'));
  const j=await r.json(),q=Object.values(j.result||{})[0],bid=Number(q?.b?.[0]),ask=Number(q?.a?.[0]);
  if(j.error?.length||!(bid>0&&ask>=bid)||Date.now()-started>BantayRules.execution.fetchTimeoutMs)throw Error(globalThis.BantayCopy.raw('t_48000ddf5732'));
- return {asset,bid,ask,at:Date.now()};
+ const at=Number(j._paperpit?.receivedAt);if(!Number.isFinite(at)||Date.now()-at>BantayRules.execution.quoteMaxMs||at>Date.now()+BantayRules.execution.quoteClockToleranceMs)throw Error(globalThis.BantayCopy.raw('t_48000ddf5732'));
+ return {asset,bid,ask,at};
 }
 function updateEntryMode(){
  const immediate=$('trigger').value==='market';$('marketEntryTools').hidden=!immediate;$('entry').readOnly=immediate;$('expiry').disabled=immediate;
