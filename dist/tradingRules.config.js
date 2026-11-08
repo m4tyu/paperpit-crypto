@@ -1,6 +1,7 @@
 (function(root){
 'use strict';
 const rules={
+ site:{canonicalOrigin:'https://paperpit.vercel.app',legacyHosts:['bantay-crypto.vercel.app'],recoveryQuery:'paperpit-recovery'},
  authUI:{otpDigits:6,resendCooldownMs:60000,timerTickMs:1000},
  marketData:{pairs:{BTC:'XBTUSD',ETH:'ETHUSD',SOL:'SOLUSD'},intervals:[1,60],timeoutMs:10000,chartCacheSeconds:5},
  account:{schemaVersion:1,cachePrefix:'bantay-account:',defaultAvatarId:'default',syncRetryMs:10000,syncDebounceMs:250,requestTimeoutMs:20000,sessionCheckMs:60000,passwordMinimum:12,displayNameMaximum:60,singleAccordion:true,syncErrorDot:true},
@@ -9,7 +10,7 @@ const rules={
  homeUI:{watchlist:['BTC','ETH','SOL'],changeHours:24,candleHours:1,sparkline:{width:240,height:44,padding:4},chart:{height:260,minimumWidth:280,minimumLabelPx:11,labelDecimals:2,maxTicks:3,labelGapPx:14,exportWidth:1680,exportHeaderPx:100,exportFooterPx:80},majorItems:5},
  introduction:{screens:4,swipeThresholdPx:48,example:{margin:100,leverage:3,movePercent:10}},
  wallet:{initialBalance:200},
- arenaUI:{bubble:{enabled:true,hiddenPages:['missions'],diameterPx:56,minimumTapPx:44,gapPx:12,mobileNavPx:76,headerReservePx:76,dragThresholdPx:8,dragScale:1.04,keyboardStepPx:20,snapDurationMs:160}},
+ arenaUI:{bubble:{enabled:true,layer:80,hiddenPages:['missions'],diameterPx:56,minimumTapPx:44,gapPx:12,mobileNavPx:76,headerReservePx:76,dragThresholdPx:8,dragScale:1.04,keyboardStepPx:20,snapDurationMs:160}},
  progression:{xpPerLevel:100,maxRuleLevel:3,conceptReward:0,cosmeticXp:{moon:0,leaf:30,star:100},ranks:[{id:'strategist',minimumLevel:10,minimumLessons:5},{id:'scout',minimumLevel:5,minimumLessons:3},{id:'rookie',minimumLevel:0,minimumLessons:0}]},
  display:{locale:'en-US',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2,headerCompactThreshold:1000000,headerTransitionMs:160,headerProtectedZonePx:280},
  risk:{warnFraction:.02,blockFraction:.05,blockAtBoundary:true,requireStopAllLevels:true,defaultDollarRisk:1,minDollarRisk:.01},

@@ -1643,6 +1643,9 @@ filipinoContent.startup={loading:'Inihahanda ang PaperPit…',eyebrow:'ANG PRACT
 englishContent.startup={loading:'Getting PaperPit ready…',eyebrow:'YOUR PRACTICE GROUND',title:'Learn to trade. One decision at a time.',description:'Understand the chart, build a plan, and learn from every paper trade.',start:'Get started',more:'Explore PaperPit',funds:'Simulated funds',fundsText:'Practice with paper money.',plan:'Plan your risk',planText:'Understand entry, Stop Loss and Take Profit.',learn:'Learn with every trade',learnText:'Lessons, EXP and a journal to build your process.',note:'Paper trading only. No real orders. No win is guaranteed.'};
 filipinoContent.marketUI={unavailable:'Hindi makuha ang market data ngayon. Subukan ulit pagkalipas ng ilang sandali.'};
 englishContent.marketUI={unavailable:'Market data is unavailable right now. Try again in a moment.'};
+filipinoContent.site={pending:'May local progress pa sa lumang address. Mag-sign in sa account na ginamit dito at hayaang ma-cloud-save ito. Awtomatikong bubukas ang paperpit.vercel.app kapag saved na.'};
+englishContent.site={pending:'This old address has unsaved local progress. Sign in with the account used here and let it save to the cloud. PaperPit will open automatically at paperpit.vercel.app once saved.'};
+addLanguagePairs(filipinoContent.site,englishContent.site);
 addLanguagePairs(filipinoContent.startup,englishContent.startup);
 addLanguagePairs(filipinoContent.marketUI,englishContent.marketUI);
 

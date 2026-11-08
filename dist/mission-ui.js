@@ -17,5 +17,5 @@ function buildMissionTab(){
  updateMissionBubble();
 }
 function updateMissionBubble(){const b=$('openTradesBubble');if(!b)return;const view=ArenaView.bubbleState(state.trades,E.OPEN,location.hash.includes('settings/missions')?'missions':location.hash.slice(1)||'lobby',Rules.arenaUI.bubble);b.hidden=!view.visible||!!document.querySelector('dialog[open]');$('openTradesCount').textContent=view.count;b.setAttribute('aria-label',Copy.arena.bubble(view.count));document.body.classList.toggle('has-mission-bubble',!b.hidden)}
-window.BantayMissionUI={open:openMissionTab};
+window.BantayMissionUI={open:openMissionTab,layout:clampBubbleViewport};
 buildMissionTab();
