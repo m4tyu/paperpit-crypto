@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const S=require('./dist/site-routing.js'),R=require('./dist/tradingRules.config.js');
+const S=require('../dist/site-routing.js'),R=require('../dist/tradingRules.config.js');
 const prefix=R.account.cachePrefix;
 const storage=entries=>({length:entries.length,key:i=>entries[i][0],getItem:key=>entries.find(x=>x[0]===key)?.[1]});
 test('legacy address transfers path, query and route to the official PaperPit host',()=>{
